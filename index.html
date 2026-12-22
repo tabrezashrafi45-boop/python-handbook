@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Python handbook</title>
+<meta name="description" content="A free Python handbook for beginners by MD Shamsh Tabrez. 66 short lessons with examples, practice questions and answers.">
+<meta name="author" content="MD Shamsh Tabrez">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M16 9c-3-2-6-2-10-1.5v15c4-.5 7-.5 10 1.5z' fill='%23fff'/%3E%3Cpath d='M16 9c3-2 6-2 10-1.5v15c-4-.5-7-.5-10 1.5z' fill='%23b4f51e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#f5f5f5);--soft:light-dark(#555,#b0b0b0);--line:light-dark(#dcdcdc,#333);--blue:light-dark(#0a0a0a,#b4f51e);--field:#0a0a0a;--deep:#0a0a0a;--sun:#b4f51e;--pick:light-dark(#e6fcb5,#26330a);--code:light-dark(#f4f4f4,#181818);--kw:light-dark(#0a0a0a,#fff);--str:light-dark(#3f6600,#b4f51e);--num:light-dark(#3f6600,#b4f51e);--bad:light-dark(#0a0a0a,#fff);
+--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Lexend,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:130px}
+a{color:var(--blue);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+pre,code,.trace ol,.trace .screen{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+h1:focus{outline:0;box-shadow:none}
+.logo{flex:none}
+.eg .err{white-space:pre-wrap;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--deep)}
+[hidden]{display:none!important}
+.wrap{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;padding-block:10px 4px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap;min-height:44px}
+.logo svg{width:32px;height:32px;flex:none}
+.find{position:relative;flex:0 1 380px}
+.find input{width:100%;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--code)}
+.find input::placeholder{color:var(--soft);opacity:1}
+#hits{position:absolute;right:0;top:50px;width:min(480px,calc(100vw - 32px));max-height:65vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0004;padding:6px}
+#hits a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+#hits a:hover,#hits a:focus{background:var(--pick)}
+#hits small{display:block;color:var(--soft);font-size:13px;line-height:1.45}
+#hits p{margin:10px 12px;color:var(--soft)}
+.tabs{display:flex;gap:26px;overflow-x:auto}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--soft);font-weight:500;font-size:15px;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--sun)}
+
+.hero{background:var(--field);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,60px)}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;margin:0 0 16px;text-wrap:balance}
+.hero p{margin:0 0 24px;font-size:17px;max-width:34em}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--sun);color:#0a0a0a;font-weight:600;text-decoration:none}
+.btn:hover{background:#c8ff4d}
+
+.trace{background:#141414;border:1px solid #3a3a3a;color:#fff;border-radius:16px;overflow:hidden;margin:26px 0}
+.hero .trace{margin:0}
+.trace .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.trace ol{margin:0;padding:20px 0;list-style:none;font:14px/1.5 var(--mono);overflow-x:auto}
+.trace li{padding:5px 18px;white-space:pre;border-left:5px solid transparent;width:max-content;min-width:100%}
+.trace li.on{background:var(--sun);color:#0a0a0a;border-color:#fff}
+.shelf{display:flex;flex-wrap:wrap;gap:22px 18px;align-content:flex-end;justify-content:center;min-height:210px;padding:20px 16px 0;background:#1f1f1f;border-bottom:12px solid #000}
+.shelf>p{align-self:center;margin:0 0 20px;color:#c4c4c4;font-size:15px;text-align:center}
+.box{width:118px;text-align:center}
+.box i{display:block;font:600 16px/54px var(--mono);height:54px;margin:0 14px -8px;background:#fff;color:#0a0a0a;border-radius:6px 6px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.box b{display:grid;place-items:center;position:relative;height:66px;background:linear-gradient(90deg,#8c8c8c 72%,#6a6a6a 72%);border-top:7px solid #bdbdbd}
+.box b span{background:var(--sun);color:#0a0a0a;font:600 14px/1 var(--mono);padding:7px 9px;transform:translateX(-14%);border-radius:3px}
+.box.new i{animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-34px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.trace .say{padding:14px 18px;min-height:80px;margin:0;font-size:15px;max-width:none}
+.trace .screen{font:14px/1.5 var(--mono);background:#000;padding:10px 18px;min-height:42px;white-space:pre-wrap}
+.trace .screen span{font:13px Lexend,sans-serif;color:#c4c4c4;margin-right:10px}
+.trace .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px 18px}
+.trace .ctl button{min-height:44px;padding:0 16px;border-radius:9px;border:1px solid #8a8a8a;background:none;color:#fff}
+.trace .ctl .next{background:var(--sun);border-color:var(--sun);color:#0a0a0a;font-weight:600}
+.trace .ctl button:disabled{opacity:.45;cursor:default}
+.trace .ctl span{font-size:14px;color:#c4c4c4}
+
+.home h2{font-size:clamp(26px,3vw,34px);line-height:1.15;margin:0 0 20px}
+.hero .by{font-weight:500}.by a{color:var(--sun)}
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mono{width:clamp(84px,14vw,170px);aspect-ratio:1;border-radius:50%;background:var(--sun);color:#0a0a0a;display:grid;place-items:center;font-size:clamp(28px,4.4vw,54px);font-weight:700}
+.about .btn{margin-top:18px}
+.about h2{margin:0 0 10px}.about p{margin:0;max-width:62ch;font-size:17px}.about .who{font-size:20px;font-weight:600;margin-bottom:6px}
+.band{padding-block:clamp(32px,4.5vw,64px)}
+.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.chs h3{margin:0;font-size:21px;border-top:6px solid var(--sun);padding-top:14px}
+.chs p{margin:6px 0 10px;color:var(--soft)}
+.chs ul{list-style:none;margin:0;padding:0}
+.chs li a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.chs li a:hover{text-decoration:underline}
+.ok{color:var(--soft);font-size:13px;font-weight:400;flex:none}
+.sunny{background:var(--sun);color:#0a0a0a}
+.sunny ul{columns:2;column-gap:56px;margin:0;padding:0;list-style:none;font-size:18px;font-weight:500}
+.sunny li{border-bottom:1px solid #0a0a0a40;break-inside:avoid}
+.sunny .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.sunny p{margin:0}.sunny a{color:#0a0a0a}.sunny li a{display:flex;align-items:center;min-height:44px;text-decoration:none}.sunny li a:hover{text-decoration:underline}
+
+.cols{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,76px)}
+aside{position:sticky;top:112px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding:30px 4px}
+aside summary{font-weight:600;list-style:none;padding:0 12px 10px}
+aside summary::-webkit-details-marker{display:none}
+aside h2{font-size:15px;font-weight:600;margin:18px 12px 6px}aside h2:first-child{margin-top:0}
+#toc{display:none}
+@media(min-width:1180px){.cols.toc{grid-template-columns:240px minmax(0,1fr) 180px;gap:48px}.toc #toc{display:block;position:sticky;top:112px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding:36px 0;font-size:14px}#toc p{font-weight:600;margin:0 0 6px}#toc button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 0;color:var(--soft);line-height:1.4}#toc button:hover{color:var(--ink);text-decoration:underline}aside summary{display:none}}
+aside a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:9px;text-decoration:none;color:var(--soft)}
+aside a:hover{color:var(--ink);background:var(--code)}
+aside a[aria-current]{background:var(--pick);color:var(--ink);font-weight:600}
+main{padding-block:32px 64px;max-width:800px}
+.where{color:var(--blue);font-weight:500;margin:0}
+main h1:focus-visible{outline:0;box-shadow:none}
+main h1{font-size:clamp(32px,4vw,44px);line-height:1.1;margin:4px 0 10px}
+.lead{font-size:18px;color:var(--soft);margin:0 0 26px}
+main h2{font-size:25px;line-height:1.25;margin:44px 0 10px}
+main h3{font-size:18px;margin:28px 0 6px}
+main p,main li{max-width:68ch}
+main li{margin:5px 0}
+code{font:.92em var(--mono);background:var(--code);padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto;font:14.5px/1.65 var(--mono);padding:16px 18px;tab-size:4}
+.eg{margin:16px 0 22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.eg .top{display:flex;justify-content:space-between;align-items:center;padding:0 6px 0 18px;background:var(--code);border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.eg .top button{min-height:44px;border:0;background:none;padding:0 14px;color:var(--blue);font-weight:500}
+.eg .out{background:var(--code);border-top:1px solid var(--line)}
+.eg .out::before{content:"Output";display:block;font:13px Lexend,sans-serif;color:var(--soft)}
+.eg .err{color:var(--bad)}.eg .err::before{content:"Python says"}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.n{color:var(--num)}.c{color:var(--soft)}.f{color:var(--ink);font-weight:600}
+table{border-collapse:collapse;width:100%;margin:14px 0 22px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.oops{border:2px solid var(--ink);background:var(--code);border-radius:12px;padding:4px 22px 16px;margin:40px 0}
+.oops h2{margin-top:18px}
+.oops .eg{background:var(--bg)}.oops code{background:var(--bg)}
+.try{background:var(--pick);border-radius:12px;padding:4px 22px 16px;margin:40px 0}
+.try h2{margin-top:18px}
+.try code{background:var(--bg)}
+.try>ol{padding-left:22px}
+.try details{margin:6px 0 14px}
+.try summary{min-height:44px;display:flex;align-items:center;color:var(--blue);font-weight:600;width:max-content}
+.try summary::before{content:"+";width:1.2em;font-size:20px}
+.try details[open] summary::before{content:"−"}
+.try .eg{background:var(--bg);margin:4px 0 10px}
+.end{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:44px;padding-top:22px}
+.end a{min-height:44px;display:flex;align-items:center;font-weight:500}
+.done{min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--blue);background:none;color:var(--blue);font-weight:600}
+.done[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0a0a0a}
+footer{background:var(--deep);color:#fff;border-top:1px solid #333;padding-block:30px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer a{color:#fff}footer p{margin:0}
+@media(max-width:900px){
+.cols{display:block}aside{position:static;max-height:none;padding:16px 0 0}
+aside details{border:1px solid var(--line);border-radius:12px}
+aside summary{padding:12px 16px}aside summary::after{content:"Show lessons";float:right;font-weight:400;color:var(--blue)}
+aside details[open] summary::after{content:"Hide lessons"}
+.hero .wrap,.sunny .wrap{grid-template-columns:minmax(0,1fr)}.chs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.trace .two{grid-template-columns:minmax(0,1fr)}.shelf{min-height:170px}.sunny ul{columns:1}.logo{font-size:16px}.logo svg{display:none}.bar{gap:12px}.tabs{gap:20px}.trace ol{font-size:13px}.oops,.try{padding-inline:16px}table{font-size:14px}}
+
+/* lime green areas: always black text on lime */
+.hero,#author,.head,.try{background:var(--sun);color:#0a0a0a}
+.hero .btn,#author .btn{background:#0a0a0a;color:var(--sun)}
+.hero .btn:hover,#author .btn:hover{background:#2b2b2b}
+.by a{color:#0a0a0a}
+#author .mono{background:#0a0a0a;color:var(--sun)}
+.sunny{background:#0a0a0a;color:#fff}
+.sunny h2,.sunny a{color:var(--sun)}.sunny li{border-color:#3a3a3a}
+.chs h3{background:var(--sun);color:#0a0a0a;border:0;border-radius:10px;padding:12px 16px}
+.chs li a:hover{background:var(--pick)}
+.chs p,.chs li a{padding-inline:6px}
+header{border-bottom:3px solid var(--sun)}
+.tabs{gap:6px;padding-bottom:8px}
+.tabs a{border:0;border-radius:9px;min-height:40px;padding:0 13px}
+.tabs a:hover{background:var(--pick);color:var(--ink)}
+.tabs a[aria-current]{background:var(--sun);color:#0a0a0a;font-weight:600}
+.find input{border:2px solid var(--sun)}
+aside a[aria-current]{background:var(--sun);color:#0a0a0a}
+aside a[aria-current] .ok{color:#0a0a0a}
+aside a:hover:not([aria-current]){background:var(--pick)}
+.head{border-radius:16px;padding:24px 28px 26px;margin-bottom:30px}
+.head .where,.head .lead{color:#0a0a0a}.head .lead{margin:0}
+.eg .top button{background:var(--sun);color:#0a0a0a;min-height:36px;border-radius:7px;margin:5px 0;font-weight:600}
+.try summary,.try a{color:#0a0a0a}
+.try>p code,.try li code,.try details>p code{background:#ffffff8c;color:#0a0a0a}
+.try .eg{color:var(--ink);border-color:#0a0a0a}
+.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#toc button:hover{background:var(--pick);border-radius:6px}
+#toc button{padding-inline:8px}#toc p{margin-inline:8px}
+footer a{color:var(--sun)}
+.hero :focus-visible,#author :focus-visible,.try :focus-visible,.eg .top button:focus-visible{outline-color:#0a0a0a;box-shadow:0 0 0 2px #fff}
+.trace :focus-visible{outline-color:#fff}
+@media(max-width:560px){.head{padding:18px 16px 20px}.tabs{gap:2px}}
+</style></head><body>
+
+<header><div class="wrap">
+<div class="bar">
+<a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="8" fill="#0a0a0a" stroke="#555"/><path d="M16 9c-3-2-6-2-10-1.500v15c4-.5 7-.5 10 1.500z" fill="#fff"/><path d="M16 9c3-2 6-2 10-1.500v15c-4-.5-7-.5-10 1.500z" fill="#b4f51e"/></svg>Python handbook</a>
+<div class="find" role="search"><input id="q" type="search" placeholder="Search lessons (Ctrl K)" aria-label="Search lessons" autocomplete="off"><div id="hits" hidden></div></div>
+</div>
+<nav class="tabs" id="tabs" aria-label="Chapters"></nav>
+</div></header>
+
+<div class="home" id="home">
+<section class="hero"><div class="wrap">
+<div><h1>Learn Python from your very first line</h1>
+<p>66 short lessons in plain English, from installing Python to building your own programs. Read a little, copy the code, run it, then check yourself with practice questions.</p>
+<p class="by">By <a href="#home" id="byl">MD Shamsh Tabrez</a>, AI engineer</p>
+<a class="btn" id="go" href="#what-is-python">Start the first lesson</a></div>
+<div class="trace" data-t="marks"></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>What is inside</h2><div class="chs" id="chs"></div></div></section>
+<section class="band sunny"><div class="wrap"><div><h2>Need a quick answer?</h2><p>Go straight to the lesson, or keep the <a href="#cheat-sheet">cheat sheet</a> open while you work.</p></div>
+<ul><li><a href="#for-loops">How do I repeat something?</a></li><li><a href="#common-errors">What does this error mean?</a></li><li><a href="#text">How do I join text and numbers?</a></li><li><a href="#files">How do I save to a file?</a></li><li><a href="#sets">Which collection should I use?</a></li><li><a href="#packages-and-pip">How do I install a package?</a></li><li><a href="#return-values">What does return do?</a></li><li><a href="#project-ideas">What can I build?</a></li></ul></div></section>
+<section class="band" id="author"><div class="wrap about"><div class="mono" aria-hidden="true">MST</div><div><h2>About the author</h2>
+<p class="who">Hi, I'm MD Shamsh Tabrez, an AI engineer.</p>
+<p>I made this handbook to help students learn Python. It starts from the very first line and goes one small step at a time, with practice in most lessons so you can check yourself as you go.</p>
+<a class="btn" href="https://github.com/tabrezashrafi45-boop">See my GitHub</a></div></div></section>
+</div>
+
+<div class="wrap cols" id="book" hidden>
+<aside><details id="side" open><summary id="sidet"></summary><nav id="menu" aria-label="Lessons"></nav></details></aside>
+<main>
+
+<article id="is-this-for-you" data-c="0" data-g="Start here" data-t="Is this handbook for you?">
+<p class="lead">Who it is written for, and what you will be able to do at the end.</p>
+<h2>It is for you if</h2>
+<ul><li>You have never written code, or you tried once and got lost.</li><li>You are a student who needs Python for a class, a project or an exam.</li><li>You know another language and want a quick tour of how Python does things.</li></ul>
+<h2>What you need</h2>
+<p>A computer with Windows, macOS or Linux, and about half an hour at a time. You do not need to be good at maths. Adding, dividing and percentages are enough.</p>
+<h2>What you will be able to do</h2>
+<ul><li>Write programs that ask questions, make choices and repeat work.</li><li>Read and write files, and handle mistakes without crashing.</li><li>Get live information from the internet and draw a chart from it.</li><li>Keep your projects tidy and safe with the tools professionals use.</li></ul>
+<h2>What it does not cover</h2>
+<p>This handbook teaches the language and the everyday tools. It does not teach website design, phone apps or the mathematics behind AI. The last chapter suggests where to go for those.</p>
+</article>
+
+<article id="how-to-study" data-c="0" data-g="Start here" data-t="How to study with this">
+<p class="lead">A simple routine that makes the lessons stick.</p>
+<h2>One lesson, four steps</h2>
+<ol><li><strong>Read</strong> the lesson once without typing.</li><li><strong>Type</strong> the examples yourself. Copying is faster, but typing teaches your hands where the colons and brackets go.</li><li><strong>Break it.</strong> Change a number, remove a quote, and see what Python says.</li><li><strong>Do the practice</strong> before you open the answers.</li></ol>
+<h2>Which order?</h2>
+<p>Read "Getting started" and "Python basics" from top to bottom, because each lesson uses the one before. After that, "Building programs" and "Tools" can be mixed. Many students like to learn Git as soon as they have a first project.</p>
+<h2>When you are stuck</h2>
+<ul><li>Read the last line of the error. It usually names the problem.</li><li>Add a <code>print()</code> to see what a value really is.</li><li>Explain the code out loud, line by line. You often hear the mistake.</li><li>Take a ten minute break. This is not a joke. It works.</li></ul>
+<h2>Keep track</h2>
+<p>Press <strong>Mark as done</strong> at the end of a lesson. The home page then offers the next one. Your progress is saved only in the browser you are using.</p>
+</article>
+
+<article id="why-python" data-c="0" data-g="Before you begin" data-t="Why Python?">
+<p class="lead">There are hundreds of programming languages. Here is why this one is a good start.</p>
+<h2>It is easy to read</h2>
+<p>Python uses ordinary words and very few symbols. This is a complete program:</p>
+<pre class="py">for guest in ["Ana", "Bilal", "Chen"]:
+    print("Welcome,", guest)</pre>
+<pre class="out">Welcome, Ana
+Welcome, Bilal
+Welcome, Chen</pre>
+<h2>It does a lot with a little</h2>
+<p>Python comes with many ready-made parts, and hundreds of thousands more are free to download. If you need to read a spreadsheet or draw a chart, someone has already written the hard part.</p>
+<h2>It is used for AI and data</h2>
+<p>Popular tools for data and machine learning, such as pandas and PyTorch, are made to be used from Python. If you want to work in those fields, this is the usual first language.</p>
+<h2>Where it is not the best choice</h2>
+<p>Python runs more slowly than languages such as C++ or Rust, so big video games are rarely written in it. The part of a website that runs inside your browser uses JavaScript. For learning, neither of these matters.</p>
+</article>
+
+<article id="ai-helpers" data-c="0" data-g="Before you begin" data-t="Learning with AI assistants">
+<p class="lead">AI chat tools can be a patient teacher, or they can stop you from learning. The way you ask decides which.</p>
+<h2>Ask it to explain</h2>
+<p>These questions help you learn:</p>
+<ul><li>"Explain this error in simple words. Do not fix it yet."</li><li>"What does line 4 do?"</li><li>"Give me a hint, not the answer."</li><li>"Make five practice questions about loops for a beginner."</li></ul>
+<h2>Do not ask it to do your practice</h2>
+<p>If the assistant writes the program, the assistant gets the practice. Try for at least fifteen minutes first. Then show it your attempt and ask what is wrong.</p>
+<h2>Check what it tells you</h2>
+<p>AI assistants sometimes give wrong answers in a confident voice. Always run the code. If you cannot explain a line to a friend, do not keep it.</p>
+<h2>Stay safe and honest</h2>
+<ul><li>Never paste passwords, secret keys or other people's private details.</li><li>Check your school's rules before you use AI for homework.</li></ul>
+</article>
+
+<article id="what-is-python" data-c="1" data-g="Set up" data-t="What is Python?">
+<p class="lead">What a program is, and why so many people start with Python.</p>
+<h2>A program is a list of instructions</h2>
+<p>A computer does nothing on its own. It follows instructions, one after another, exactly as they are written. A <strong>program</strong> is that list of instructions. <strong>Python</strong> is a language for writing it.</p>
+<p>Think of a recipe. "Boil water. Add tea leaves. Wait three minutes. Pour." If you swap the steps, you get a different result. Programs work the same way: order matters.</p>
+<pre class="py">print("Boil water")
+print("Add tea leaves")
+print("Pour the tea")</pre>
+<pre class="out">Boil water
+Add tea leaves
+Pour the tea</pre>
+<p>You can probably guess what each line does before anyone explains it. That is the main reason Python is a good first language.</p>
+<h2>What people make with it</h2>
+<ul><li><strong>Websites:</strong> the part that runs on the server and stores your data.</li><li><strong>Data work:</strong> reading large tables, finding patterns, drawing charts.</li><li><strong>AI:</strong> most machine learning tools are used through Python.</li><li><strong>Automation:</strong> small scripts that rename files, fill reports or send reminders.</li></ul>
+<h2>How your code runs</h2>
+<p>You write code in a text file. A program called the <strong>Python interpreter</strong> reads your file from the top and carries out each line. If it meets a line it cannot understand, it stops and tells you where.</p>
+<section class="try"><h2>Practice</h2><ol>
+<li>In your own words, what does the Python interpreter do?<details><summary>Show answer</summary><p>It reads your code from top to bottom and carries out each instruction.</p></details></li>
+<li>In the tea example, what happens if you move the last line to the top?<details><summary>Show answer</summary><p>"Pour the tea" is printed first. Python follows the order you wrote. It does not know that the order makes no sense for tea.</p></details></li></ol></section>
+</article>
+
+<article id="install-python" data-c="1" data-g="Set up" data-t="Install Python">
+<p class="lead">Get Python on your computer and check that it works.</p>
+<h2>On Windows</h2>
+<ol><li>Open <a href="https://www.python.org/downloads/">python.org/downloads</a> and choose <strong>Python install manager</strong>. It is also in the Microsoft Store.</li>
+<li>Open the downloaded file and choose <strong>Install</strong>.</li>
+<li>Open the Start menu, type <code>Terminal</code> and press Enter.</li>
+<li>Type <code>python</code> and press Enter. The first time, it downloads the newest Python for you.</li></ol>
+<h2>On a Mac</h2>
+<ol><li>Open <a href="https://www.python.org/downloads/">python.org/downloads</a> and press the yellow download button.</li>
+<li>Open the downloaded file and follow the steps.</li>
+<li>Open the <strong>Terminal</strong> app, type <code>python3</code> and press Enter.</li></ol>
+<p>On a Mac and on Linux the command is <code>python3</code>. Wherever this handbook says <code>python</code>, type <code>python3</code>.</p>
+<h2>On Linux</h2>
+<p>Most Linux systems already have Python. Open a terminal and type <code>python3 --version</code>. On Ubuntu or Debian, this adds the parts you need for later lessons:</p>
+<pre class="sh">sudo apt install python3 python3-venv python3-pip</pre>
+<h2>Check that it works</h2>
+<p>When Python starts, you see its version number and then three arrows: <code>&gt;&gt;&gt;</code>. The arrows mean Python is waiting for you. Type this and press Enter:</p>
+<pre class="py">2 + 3</pre>
+<pre class="out" data-repl>5</pre>
+<p>To leave, type <code>exit()</code> and press Enter.</p>
+<h2>No computer to install on?</h2>
+<p>If you are on a phone or a shared computer, you can try short examples in a browser at <a href="https://www.python.org/shell/">python.org/shell</a>.</p>
+<section class="oops"><h2>Common mistakes</h2>
+<h3>"python" is not recognized, or command not found</h3><p>Close the terminal and open a new one after installing. On a Mac, use <code>python3</code>.</p>
+<h3>Typing the arrows</h3><p>The <code>&gt;&gt;&gt;</code> is printed by Python. You type only what comes after it.</p></section>
+<section class="try"><h2>Practice</h2><ol>
+<li>Start Python in the terminal and use it to work out 365 × 24.<details><summary>Show answer</summary><p>Type <code>365 * 24</code>. Python uses <code>*</code> for multiply. The answer is 8760, the number of hours in a year of 365 days.</p></details></li></ol></section>
+</article>
+
+<article id="install-editor" data-c="1" data-g="Set up" data-t="Set up VS Code">
+<p class="lead">A good editor colours your code, spots mistakes and runs your files.</p>
+<h2>Why not a simple text editor?</h2>
+<p>You could write Python in Notepad. But Visual Studio Code, or VS Code, shows keywords in colour, finishes long names for you, underlines mistakes before you run, and has a terminal built in. It is free and works on Windows, macOS and Linux.</p>
+<h2>Install it</h2>
+<ol><li>Download it from <a href="https://code.visualstudio.com/">code.visualstudio.com</a> and run the installer.</li><li>Open VS Code. Press <code>Ctrl+Shift+X</code> (<code>Cmd+Shift+X</code> on a Mac) to open Extensions.</li><li>Search for <strong>Python</strong> and install the one published by Microsoft.</li></ol>
+<h2>The four places to know</h2>
+<ul><li><strong>Explorer</strong> on the left: the files in your project.</li><li><strong>Editor</strong> in the middle: where you type code.</li><li><strong>Terminal</strong> at the bottom: open it from the menu with Terminal, New Terminal.</li><li><strong>Command Palette</strong>: <code>Ctrl+Shift+P</code> (<code>Cmd+Shift+P</code>). Type what you want to do and it finds the command.</li></ul>
+<h2>Tell it which Python to use</h2>
+<p>Open the Command Palette, type <code>Python: Select Interpreter</code> and choose the Python you installed.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>The run button is missing</h3><p>It appears only when the open file ends in <code>.py</code> and the Python extension is installed.</p>
+<h3>My change did nothing</h3><p>You probably did not save. Turn on File, Auto Save.</p></section>
+</article>
+
+<article id="project-folder" data-c="1" data-g="Set up" data-t="Make a project folder">
+<p class="lead">One folder for each project keeps your files easy to find.</p>
+<h2>Create it</h2>
+<ol><li>Make a folder on your computer called <code>python-practice</code>.</li><li>In VS Code choose File, Open Folder, and pick it.</li><li>If VS Code asks whether you trust the authors, say yes, because the author is you.</li></ol>
+<h2>Why open the folder and not just a file?</h2>
+<p>When you open a folder, the terminal starts inside it. Python can then find your other files, and VS Code can remember settings for this project only.</p>
+<h2>Moving around in the terminal</h2>
+<table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>pwd</code></td><td>Shows the folder you are in</td></tr><tr><td><code>ls</code></td><td>Lists the files here (<code>dir</code> in the old Windows Command Prompt)</td></tr><tr><td><code>cd notes</code></td><td>Goes into the folder called notes</td></tr><tr><td><code>cd ..</code></td><td>Goes up one folder</td></tr></tbody></table>
+<h2>Good names</h2>
+<p>Use small letters, and <code>-</code> or <code>_</code> in place of spaces. For Python files use <code>_</code>, as in <code>word_counter.py</code>.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Naming a file after a Python module</h3><p>Do not call your file <code>random.py</code> or <code>math.py</code>. Python would load your file in place of its own.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>You are in <code>python-practice/week1</code>. Which command takes you to <code>python-practice</code>?<details><summary>Show answer</summary><p><code>cd ..</code></p></details></li></ol></section>
+</article>
+
+<article id="first-program" data-c="1" data-g="First steps" data-t="Your first program">
+<p class="lead">Write a file, run it and see your words on the screen.</p>
+<h2>Write it</h2>
+<p>In your editor, make a new file and save it as <code>hello.py</code>. The ending <code>.py</code> tells your computer it is a Python file. Type this line:</p>
+<pre class="py">print("Hello, world!")</pre>
+<pre class="out">Hello, world!</pre>
+<h2>Run it</h2>
+<p>In VS Code, press the play button at the top right. Or open a terminal in the folder with your file and type <code>python hello.py</code>.</p>
+<h2>What each part means</h2>
+<ul><li><code>print</code> is a <strong>function</strong>: a ready-made action with a name. This one shows something on the screen.</li><li>The brackets <code>( )</code> hold what you give to the function.</li><li>The quotes <code>" "</code> mark text. The quotes themselves are not printed.</li></ul>
+<h2>Print more than one thing</h2>
+<p>Put a comma between items, and <code>print</code> adds a space for you. An empty <code>print()</code> makes a blank line.</p>
+<pre class="py">print("I am", 15, "years old")
+print()
+print("I am learning Python")</pre>
+<pre class="out">I am 15 years old
+
+I am learning Python</pre>
+<h2>Leave notes with comments</h2>
+<p>Python ignores everything after a <code>#</code>. Use it to write notes. There is more about this in <a href="#comments">Comments</a>.</p>
+<pre class="py"># This program greets the user
+print("Good morning")  # shown on the screen</pre>
+<pre class="out">Good morning</pre>
+<section class="oops"><h2>Common mistakes</h2>
+<h3>Capital P</h3><p><code>Print("Hi")</code> fails. Python treats capital and small letters as different, so it must be <code>print</code>.</p>
+<h3>Missing quote or bracket</h3><p>Every opening quote and bracket needs a closing one. <code>print("Hi)</code> will not run.</p></section>
+<section class="try"><h2>Practice</h2><ol>
+<li>Print your name on one line and your city on the next.<details><summary>Show answer</summary>
+<pre class="py">print("Asha")
+print("Pune")</pre><pre class="out">Asha
+Pune</pre></details></li>
+<li>What does this print? <code>print("2 + 3 =", 2 + 3)</code><details><summary>Show answer</summary><p>It prints <code>2 + 3 = 5</code>. The first part is in quotes, so it is shown as it is. The second part has no quotes, so Python works it out.</p></details></li></ol></section>
+</article>
+
+<article id="interactive-python" data-c="1" data-g="First steps" data-t="Try code piece by piece">
+<p class="lead">Run a few lines at a time and see each result at once.</p>
+<h2>The quick way: the Python prompt</h2>
+<p>Type <code>python</code> in a terminal. After <code>&gt;&gt;&gt;</code> you can try one line and see its value without <code>print()</code>. It is perfect for small questions such as "what does this method do?".</p>
+<pre class="py">"hello".title()</pre>
+<pre class="out" data-repl>Hello</pre>
+<h2>The comfortable way: cells in VS Code</h2>
+<p>Write <code># %%</code> on its own line in a normal <code>.py</code> file. Everything up to the next <code># %%</code> becomes a <strong>cell</strong>, and a small <strong>Run Cell</strong> link appears above it.</p>
+<pre class="py" data-name="explore.py"># %%
+prices = [40, 25, 60]
+
+# %%
+print(sum(prices))
+print(max(prices))</pre>
+<pre class="out">125
+60</pre>
+<p>Run the first cell once. Then change and run the second as often as you like. The list stays in memory. <code>Shift+Enter</code> or <code>Ctrl+Enter</code> also runs your code from the keyboard.</p>
+<p>This needs the Python and Jupyter extensions, and the <code>jupyter</code> package in the Python you selected. If something is missing, VS Code tells you.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Running cells out of order</h3><p>If you run the second cell first, <code>prices</code> does not exist yet and you get a <code>NameError</code>. When things look strange, press Restart and run from the top.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>When would you use the prompt, and when a file?<details><summary>Show answer</summary><p>Use the prompt for a quick test you will not need again. Use a file for anything you want to keep.</p></details></li></ol></section>
+</article>
+
+<article id="virtual-environments" data-c="1" data-g="Packages" data-t="Virtual environments">
+<p class="lead">Give each project its own private set of tools.</p>
+<h2>The problem</h2>
+<p>Project A needs version 1 of a package. Project B needs version 2. If both share one Python, one of them breaks. A <strong>virtual environment</strong> is a folder, usually called <code>.venv</code>, that holds the packages for one project only.</p>
+<h2>Make one</h2>
+<p>In your project folder, run:</p>
+<pre class="sh">python -m venv .venv</pre>
+<h2>Switch it on</h2>
+<table><thead><tr><th>You are using</th><th>Type</th></tr></thead><tbody>
+<tr><td>macOS or Linux</td><td><code>source .venv/bin/activate</code></td></tr><tr><td>Windows PowerShell</td><td><code>.venv\Scripts\Activate.ps1</code></td></tr><tr><td>Windows Command Prompt</td><td><code>.venv\Scripts\activate.bat</code></td></tr></tbody></table>
+<p>You now see <code>(.venv)</code> at the start of the line. To switch it off, type <code>deactivate</code>.</p>
+<h2>Or let VS Code do it</h2>
+<p>Open the Command Palette, choose <code>Python: Create Environment</code>, then <strong>Venv</strong>. VS Code makes it and selects it for you.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>PowerShell says running scripts is disabled</h3><p>Use Command Prompt for this step, or create the environment from VS Code.</p><h3>Forgetting to switch it on</h3><p>If a package you installed "does not exist", check that you can see <code>(.venv)</code>.</p><h3>Sharing the .venv folder</h3><p>Do not send it to friends or upload it. It is large and works only on your computer. They can make their own.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>You delete the <code>.venv</code> folder by accident. Is your code lost?<details><summary>Show answer</summary><p>No. Your code is outside it. Make a new environment and install the packages again.</p></details></li></ol></section>
+</article>
+
+<article id="packages-and-pip" data-c="1" data-g="Packages" data-t="Packages and pip">
+<p class="lead">Install code that other people have shared for free.</p>
+<h2>What a package is</h2>
+<p>A <strong>package</strong> is ready-made code you can add to your project. They are kept on a website called <a href="https://pypi.org/">PyPI</a>. The tool that downloads them is <strong>pip</strong>, and it comes with Python.</p>
+<h2>The commands you need</h2>
+<table><thead><tr><th>Type</th><th>To</th></tr></thead><tbody>
+<tr><td><code>python -m pip install requests</code></td><td>Install a package</td></tr><tr><td><code>python -m pip list</code></td><td>See what is installed</td></tr><tr><td><code>python -m pip install --upgrade requests</code></td><td>Get the newest version</td></tr><tr><td><code>python -m pip uninstall requests</code></td><td>Remove it</td></tr></tbody></table>
+<p>Writing <code>python -m pip</code> and not just <code>pip</code> makes sure the package goes to the Python you are using.</p>
+<h2>Write down what your project needs</h2>
+<p>List your packages in a file called <code>requirements.txt</code>, one on each line:</p>
+<pre class="file" data-name="requirements.txt">requests
+pandas</pre>
+<p>Anyone can then install all of them at once:</p>
+<pre class="sh">python -m pip install -r requirements.txt</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>ModuleNotFoundError after installing</h3><p>The package went to a different Python. Switch on your virtual environment and install it again.</p><h3>Misspelling a name</h3><p>Anyone can upload to PyPI, and some fake packages use names that look almost right. Copy the name from the project's own website.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Why switch on the virtual environment <em>before</em> you use pip?<details><summary>Show answer</summary><p>So that the package is installed in this project only, and not for your whole computer.</p></details></li></ol></section>
+</article>
+
+<article id="how-programs-think" data-c="2" data-g="First words" data-t="Think like a programmer">
+<p class="lead">Before you write code, break the job into small clear steps.</p>
+<h2>Input, work, output</h2>
+<p>Almost every program does three things: it takes something <strong>in</strong>, does some <strong>work</strong>, and gives something <strong>out</strong>. A calculator takes numbers in, adds them and shows the result.</p>
+<h2>Plan in plain words first</h2>
+<p>Suppose you want to know how long your savings will take to buy a bicycle. Write the steps as notes:</p>
+<pre class="py"># 1. price of the bicycle
+# 2. how much I save each week
+# 3. divide to get the number of weeks
+# 4. show it</pre>
+<p>Now turn each note into code:</p>
+<pre class="py">price = 6000
+saving = 400
+weeks = price / saving
+print("Weeks needed:", weeks)</pre>
+<pre class="out">Weeks needed: 15.0</pre>
+<h2>Computers are very literal</h2>
+<p>A friend understands "get some milk". A computer needs: which shop, how much, and what to do if there is none. When your program does something odd, it is doing exactly what you wrote. The skill is noticing the difference between what you wrote and what you meant.</p>
+<section class="try"><h2>Practice</h2><ol><li>Write the steps, in words, for a program that tells you whether you have enough money for lunch.<details><summary>Show answer</summary><p>1. Ask how much money I have. 2. Set the price of lunch. 3. Compare the two. 4. If I have enough, say yes. 5. If not, say how much is missing.</p></details></li></ol></section>
+</article>
+
+<article id="syntax-rules" data-c="2" data-g="First words" data-t="Python's grammar">
+<p class="lead">Six rules that every Python file follows.</p>
+<h2>The rules</h2>
+<ol><li><strong>One instruction per line.</strong> You do not need a full stop or semicolon at the end.</li><li><strong>Capitals matter.</strong> <code>Name</code> and <code>name</code> are different.</li><li><strong>Brackets and quotes come in pairs.</strong></li><li><strong>A colon starts a block.</strong> Lines such as <code>if</code>, <code>for</code> and <code>def</code> end with <code>:</code>.</li><li><strong>Four spaces show what is inside the block.</strong></li><li><strong>Some words are taken.</strong> You cannot name a variable <code>if</code>, <code>for</code>, <code>class</code> or <code>return</code>.</li></ol>
+<h2>See them together</h2>
+<pre class="py">temperature = 38
+if temperature &gt; 35:
+    print("It is hot")
+    print("Drink water")
+print("Check again later")</pre>
+<pre class="out">It is hot
+Drink water
+Check again later</pre>
+<p>The two lines with four spaces belong to the <code>if</code>. The last line does not. In many languages spaces are only for looks. In Python they change the meaning.</p>
+<h2>Long lines</h2>
+<p>Inside brackets you can go to a new line whenever you like:</p>
+<pre class="py">total = (120
+         + 80
+         + 45)
+print(total)</pre>
+<pre class="out">245</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>Spaces where there should be none</h3>
+<pre class="py">x = 5
+  y = 6</pre><pre class="out err">IndentationError: unexpected indent</pre>
+<h3>Using a taken word</h3><pre class="py">class = 9</pre><pre class="out err">SyntaxError: invalid syntax</pre></section>
+<section class="try"><h2>Practice</h2><ol><li>In the hot weather example, set the temperature to 20. What is printed?<details><summary>Show answer</summary><p>Only "Check again later". The two lines inside the <code>if</code> are skipped.</p></details></li></ol></section>
+</article>
+
+<article id="reading-errors" data-c="2" data-g="First words" data-t="Reading error messages">
+<p class="lead">Errors are normal. They tell you what went wrong and where.</p>
+<h2>Read from the bottom up</h2>
+<p>Every programmer sees errors every day. When one appears, look at the <strong>last line</strong> first. It gives the kind of error and a short reason.</p>
+<pre class="py">print("Start")
+print(total)</pre>
+<pre class="out err">NameError: name 'total' is not defined</pre>
+<p>Python printed "Start", then reached <code>total</code>, a name it had never seen, and stopped. Just above the last line, the message also shows the line number.</p>
+<h2>The four you will meet first</h2>
+<table><thead><tr><th>Error</th><th>What it means</th><th>What to check</th></tr></thead><tbody>
+<tr><td data-l="Error"><code>SyntaxError</code></td><td data-l="Meaning">Python cannot read the line</td><td data-l="Check">Missing quote, bracket or colon</td></tr>
+<tr><td data-l="Error"><code>NameError</code></td><td data-l="Meaning">The name does not exist</td><td data-l="Check">Spelling, capitals, missing quotes</td></tr>
+<tr><td data-l="Error"><code>TypeError</code></td><td data-l="Meaning">Wrong kind of value</td><td data-l="Check">Mixing text and numbers</td></tr>
+<tr><td data-l="Error"><code>IndentationError</code></td><td data-l="Meaning">Wrong spaces at the start of a line</td><td data-l="Check">Extra or missing spaces</td></tr></tbody></table>
+<h2>A way to fix any error</h2>
+<ol><li>Read the last line.</li><li>Go to the line number it gives.</li><li>If that line looks fine, check the line above it.</li><li>Change one thing, then run it again.</li></ol>
+<section class="try"><h2>Practice</h2><ol>
+<li>This gives an error. Which kind, and why?<pre class="py">print(Hello)</pre><pre class="out err">NameError: name 'Hello' is not defined</pre><details><summary>Show answer</summary><p>Without quotes, Python thinks <code>Hello</code> is a name for something. Write <code>print("Hello")</code>.</p></details></li>
+<li>Find two mistakes: <code>Print("Good night"</code><details><summary>Show answer</summary><p>The capital <code>P</code>, and the missing closing bracket. It should be <code>print("Good night")</code>.</p></details></li></ol></section>
+</article>
+
+<article id="clean-code" data-c="2" data-g="First words" data-t="Tidy, readable code">
+<p class="lead">You read code far more often than you write it, so make it easy on the eyes.</p>
+<h2>Same program, two looks</h2>
+<pre class="py">p=250;q=3
+t=p*q
+if t>500:print("Free delivery")</pre>
+<pre class="out">Free delivery</pre>
+<p>It works, but you have to stop and think. Compare:</p>
+<pre class="py">price = 250
+quantity = 3
+total = price * quantity
+
+if total &gt; 500:
+    print("Free delivery")</pre>
+<pre class="out">Free delivery</pre>
+<h2>Habits to start now</h2>
+<ul><li>Put one space on each side of <code>=</code>, <code>+</code> and <code>&gt;</code>.</li><li>Use names that say what the value is.</li><li>Write names in small letters with <code>_</code> between words: <code>total_price</code>.</li><li>Leave a blank line between steps.</li><li>Keep lines under about 88 characters.</li></ul>
+<p>These habits come from <a href="https://peps.python.org/pep-0008/">PEP 8</a>, Python's official style guide. You do not need to learn it by heart. A tool can tidy most of it for you, as you will see in <a href="#ruff">Tidy code with Ruff</a>.</p>
+<section class="try"><h2>Practice</h2><ol><li>Tidy this: <code>A=20;B=A*2;print(B)</code>. The first number is a person's age.<details><summary>Show answer</summary>
+<pre class="py">age = 20
+double_age = age * 2
+print(double_age)</pre><pre class="out">40</pre></details></li></ol></section>
+</article>
+
+<article id="variables" data-c="2" data-g="First words" data-t="Variables">
+<p class="lead">Give a value a name so your program can remember it.</p>
+<h2>A name for a value</h2>
+<p>Picture a box with a label on it. The label is the name, and the value is what sits inside. You make one with a single <code>=</code>.</p>
+<pre class="py">city = "Jaipur"
+temperature = 31
+print(city, temperature)</pre>
+<pre class="out">Jaipur 31</pre>
+<p>Read <code>=</code> as "gets" and not as "equals": <em>city gets "Jaipur"</em>. Python works out the right side first, then stores it under the name on the left.</p>
+<h2>Values can change</h2>
+<p>Step through this program. Watch what happens to <code>score</code> on line 3.</p>
+<div class="trace" data-t="score"></div>
+<p>Adding to a number is so common that it has a short form: <code>score += 5</code> means the same as <code>score = score + 5</code>.</p>
+<h2>Choosing names</h2>
+<ul><li>Use letters, numbers and <code>_</code>. No spaces.</li><li>Do not start with a number.</li><li>Capitals matter: <code>age</code> and <code>Age</code> are two different names.</li><li>Say what the value is. <code>total_marks</code> is better than <code>x</code>.</li></ul>
+<section class="oops"><h2>Common mistakes</h2>
+<h3>Using a name before you make it</h3>
+<pre class="py">print(cost)
+cost = 50</pre><pre class="out err">NameError: name 'cost' is not defined</pre>
+<p>Python reads from the top. Put <code>cost = 50</code> first.</p>
+<h3>Quotes around the name</h3><p><code>print("cost")</code> prints the word cost. <code>print(cost)</code> prints the value inside.</p></section>
+<section class="try"><h2>Practice</h2><ol>
+<li>What does this print?<pre class="py" data-ask>a = 5
+b = a
+a = 9
+print(a, b)</pre><details><summary>Show answer</summary><p><code>9 5</code>. Line 2 gives <code>b</code> the value that <code>a</code> had at that moment. Changing <code>a</code> later does not change <code>b</code>.</p></details></li>
+<li>Which names are allowed: <code>first_name</code>, <code>2nd_name</code>, <code>last name</code>?<details><summary>Show answer</summary><p>Only <code>first_name</code>. The second starts with a number, and the third has a space.</p></details></li>
+<li>Make variables for the price of a pen (12) and how many you buy (4). Print the total.<details><summary>Show answer</summary>
+<pre class="py">price = 12
+count = 4
+total = price * count
+print("Total:", total)</pre><pre class="out">Total: 48</pre></details></li></ol></section>
+</article>
+
+<article id="comments" data-c="2" data-g="First words" data-t="Comments">
+<p class="lead">Notes for people. Python skips them.</p>
+<h2>How to write one</h2>
+<p>Everything after a <code>#</code> on a line is a comment.</p>
+<pre class="py"># Prices include tax
+price = 105
+print(price)  # shown on the receipt</pre>
+<pre class="out">105</pre>
+<h2>Say why, not what</h2>
+<p>The code already says what happens. A useful comment gives the reason.</p>
+<pre class="py">marks = 41
+
+# Not useful: add 4 to marks
+# Useful: everyone gets 4 extra marks because question 7 had a mistake
+marks = marks + 4
+print(marks)</pre>
+<pre class="out">45</pre>
+<h2>Switch a line off</h2>
+<p>Put <code>#</code> in front of a line to stop it from running while you test. In VS Code, <code>Ctrl+/</code> (<code>Cmd+/</code>) does this for all the lines you have selected.</p>
+<h2>Longer notes</h2>
+<p>Text in three double quotes at the top of a file or function is a <strong>docstring</strong>. It describes what the whole thing is for. You will use it with <a href="#defining-functions">functions</a>.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Old comments</h3><p>If you change the code, change the comment too. A wrong comment is worse than none.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>What does this print? <code>print("A")  # print("B")</code><details><summary>Show answer</summary><p>Only <code>A</code>. The rest of the line is a comment.</p></details></li></ol></section>
+</article>
+
+<article id="numbers" data-c="2" data-g="Data types" data-t="Numbers and maths">
+<p class="lead">Whole numbers, decimals and the signs you use to calculate.</p>
+<h2>Two kinds of number</h2>
+<p>A whole number such as <code>7</code> is an <strong>int</strong>, short for integer. A number with a decimal point such as <code>7.5</code> is a <strong>float</strong>. The function <code>type()</code> tells you which one you have.</p>
+<pre class="py">print(type(7))
+print(type(7.5))</pre>
+<pre class="out">&lt;class 'int'&gt;
+&lt;class 'float'&gt;</pre>
+<h2>The maths signs</h2>
+<table><thead><tr><th>Sign</th><th>Does</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>+</code></td><td>Add</td><td><code>7 + 2</code></td><td>9</td></tr>
+<tr><td><code>-</code></td><td>Subtract</td><td><code>7 - 2</code></td><td>5</td></tr>
+<tr><td><code>*</code></td><td>Multiply</td><td><code>7 * 2</code></td><td>14</td></tr>
+<tr><td><code>/</code></td><td>Divide</td><td><code>7 / 2</code></td><td>3.5</td></tr>
+<tr><td><code>//</code></td><td>Divide, round down</td><td><code>7 // 2</code></td><td>3</td></tr>
+<tr><td><code>%</code></td><td>Remainder</td><td><code>7 % 2</code></td><td>1</td></tr>
+<tr><td><code>**</code></td><td>Power</td><td><code>7 ** 2</code></td><td>49</td></tr></tbody></table>
+<h2>When you need // and %</h2>
+<p>They answer "how many full groups?" and "how many are left over?". Here 50 sweets are shared by 8 children.</p>
+<pre class="py">sweets = 50
+children = 8
+print("Each child gets", sweets // children)
+print("Left over:", sweets % children)</pre>
+<pre class="out">Each child gets 6
+Left over: 2</pre>
+<h2>Order of work</h2>
+<p>Python follows school maths: powers first, then multiply and divide, then add and subtract. Brackets come before everything. When in doubt, add brackets.</p>
+<pre class="py">print(2 + 3 * 4)
+print((2 + 3) * 4)</pre>
+<pre class="out">14
+20</pre>
+<h2>Rounding</h2>
+<pre class="py">average = 250 / 3
+print(average)
+print(round(average, 2))</pre>
+<pre class="out">83.33333333333333
+83.33</pre>
+<section class="oops"><h2>Common mistakes</h2>
+<h3>Commas in big numbers</h3><p>Write <code>100000</code> or <code>100_000</code>. If you write <code>100,000</code>, Python sees two separate numbers.</p>
+<h3>Expecting / to give a whole number</h3><p><code>6 / 2</code> gives <code>3.0</code>, not <code>3</code>. A single <code>/</code> always gives a float.</p></section>
+<section class="try"><h2>Practice</h2><ol>
+<li>A film is 135 minutes long. Print it as hours and minutes.<details><summary>Show answer</summary>
+<pre class="py">minutes = 135
+print(minutes // 60, "hours", minutes % 60, "minutes")</pre><pre class="out">2 hours 15 minutes</pre></details></li>
+<li>Find the average of 78, 85 and 91.<details><summary>Show answer</summary>
+<pre class="py">print((78 + 85 + 91) / 3)</pre><pre class="out">84.66666666666667</pre><p>Without the brackets, only 91 would be divided by 3.</p></details></li></ol></section>
+</article>
+
+<article id="text" data-c="2" data-g="Data types" data-t="Text (strings)">
+<p class="lead">Store words, join them and change how they look.</p>
+<h2>Text goes in quotes</h2>
+<p>A piece of text is called a <strong>string</strong>. Single and double quotes both work. Use double quotes when the text has an apostrophe inside.</p>
+<pre class="py">subject = 'Science'
+note = "It's a good day to learn"
+print(subject)
+print(note)</pre>
+<pre class="out">Science
+It's a good day to learn</pre>
+<h2>Put values inside text</h2>
+<p>Write an <code>f</code> before the first quote, then put any name inside curly brackets. This is called an <strong>f-string</strong>. It is the clearest way to mix text and values.</p>
+<pre class="py">name = "Kabir"
+marks = 88
+print(f"{name} scored {marks} out of 100")</pre>
+<pre class="out">Kabir scored 88 out of 100</pre>
+<h2>Joining and measuring</h2>
+<pre class="py">first = "sun"
+second = "flower"
+word = first + second
+print(word)
+print(len(word))</pre>
+<pre class="out">sunflower
+9</pre>
+<p><code>+</code> joins two strings with no space between them. <code>len()</code> counts the characters, including spaces.</p>
+<h2>Useful changes</h2>
+<pre class="py">city = "  new delhi "
+print(city.strip())
+print(city.strip().title())
+print(city.strip().upper())
+print("tea, milk".replace("tea", "coffee"))</pre>
+<pre class="out">new delhi
+New Delhi
+NEW DELHI
+coffee, milk</pre>
+<p>These give you a new string. The old one stays the same, so store the result if you want to keep it: <code>city = city.strip()</code>.</p>
+<h2>Picking out letters</h2>
+<p>Each character has a position, and counting starts at <strong>0</strong>. A minus number counts from the end.</p>
+<pre class="py">word = "Python"
+print(word[0])
+print(word[-1])
+print(word[0:3])</pre>
+<pre class="out">P
+n
+Pyt</pre>
+<p><code>word[0:3]</code> takes positions 0, 1 and 2. It stops before 3.</p>
+<section class="oops"><h2>Common mistakes</h2>
+<h3>Joining text and a number with +</h3>
+<pre class="py">age = 15
+print("Age: " + age)</pre><pre class="out err">TypeError: can only concatenate str (not "int") to str</pre>
+<p>"Concatenate" means join. Use an f-string instead: <code>print(f"Age: {age}")</code>.</p>
+<h3>Forgetting the f</h3><p><code>print("Hi {name}")</code> prints the curly brackets as they are. The <code>f</code> before the quote makes it work.</p></section>
+<section class="try"><h2>Practice</h2><ol>
+<li>What is the difference between <code>5 + 5</code> and <code>"5" + "5"</code>?<details><summary>Show answer</summary><p>The first is maths and gives <code>10</code>. The second joins two strings and gives <code>"55"</code>.</p></details></li>
+<li>Print the first and last letter of "Handbook" on one line.<details><summary>Show answer</summary>
+<pre class="py">word = "Handbook"
+print(word[0], word[-1])</pre><pre class="out">H k</pre></details></li></ol></section>
+</article>
+
+<article id="true-or-false" data-c="2" data-g="Data types" data-t="True or false">
+<p class="lead">Compare two values and get a yes or no answer.</p>
+<h2>Only two values</h2>
+<p>A <strong>boolean</strong> is either <code>True</code> or <code>False</code>. Both start with a capital letter and have no quotes. You get one whenever you compare things.</p>
+<pre class="py">age = 17
+print(age &gt; 12)
+print(age &gt;= 18)</pre>
+<pre class="out">True
+False</pre>
+<h2>The comparison signs</h2>
+<table><thead><tr><th>Sign</th><th>Question it asks</th><th>Example</th><th>Answer</th></tr></thead><tbody>
+<tr><td><code>==</code></td><td>Are they equal?</td><td><code>5 == 5</code></td><td>True</td></tr>
+<tr><td><code>!=</code></td><td>Are they different?</td><td><code>5 != 5</code></td><td>False</td></tr>
+<tr><td><code>&gt;</code></td><td>Is the left one bigger?</td><td><code>5 &gt; 3</code></td><td>True</td></tr>
+<tr><td><code>&lt;</code></td><td>Is the left one smaller?</td><td><code>5 &lt; 3</code></td><td>False</td></tr>
+<tr><td><code>&gt;=</code></td><td>Bigger or equal?</td><td><code>5 &gt;= 5</code></td><td>True</td></tr>
+<tr><td><code>&lt;=</code></td><td>Smaller or equal?</td><td><code>5 &lt;= 4</code></td><td>False</td></tr></tbody></table>
+<h2>Comparing text</h2>
+<p>Capitals count here too. To ignore them, make both sides small letters first.</p>
+<pre class="py">answer = "Yes"
+print(answer == "yes")
+print(answer.lower() == "yes")</pre>
+<pre class="out">False
+True</pre>
+<section class="oops"><h2>Common mistakes</h2>
+<h3>Mixing up = and ==</h3><p>One <code>=</code> stores a value. Two <code>==</code> ask a question.</p>
+<h3>Comparing text with a number</h3><p><code>"5" == 5</code> is <code>False</code>. One is text and the other is a number.</p></section>
+<section class="try"><h2>Practice</h2><ol>
+<li>What does each line give? <code>10 != 7</code>, <code>4 &gt;= 4</code>, <code>"cat" == "Cat"</code><details><summary>Show answer</summary><p><code>True</code>, <code>True</code> and <code>False</code>.</p></details></li>
+<li>Write a comparison that is true when <code>n</code> is an even number.<details><summary>Show answer</summary>
+<pre class="py">n = 14
+print(n % 2 == 0)</pre><pre class="out">True</pre><p>An even number leaves no remainder when you divide it by 2.</p></details></li></ol></section>
+</article>
+
+<article id="operators" data-c="2" data-g="Data types" data-t="All the operators">
+<p class="lead">The signs that work on values, gathered in one place.</p>
+<h2>What an operator is</h2>
+<p>An <strong>operator</strong> is a sign or word that takes values and makes a new one. You have met the ones for <a href="#numbers">maths</a> and the ones for <a href="#true-or-false">comparing</a>. Here are the rest.</p>
+<h2>Change and store in one go</h2>
+<pre class="py">lives = 3
+lives -= 1     # same as lives = lives - 1
+points = 10
+points *= 2    # same as points = points * 2
+print(lives, points)</pre>
+<pre class="out">2 20</pre>
+<h2>Is it in there?</h2>
+<p><code>in</code> checks whether something is inside text or a list. <code>not in</code> checks the opposite.</p>
+<pre class="py">print("cat" in "concatenate")
+print("z" not in "Python")</pre>
+<pre class="out">True
+True</pre>
+<h2>Operators on text</h2>
+<pre class="py">print("ha" * 3)
+print("-" * 20)</pre>
+<pre class="out">hahaha
+--------------------</pre>
+<h2>Which goes first?</h2>
+<p>From first to last:</p>
+<ol><li>Brackets</li><li><code>**</code></li><li><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></li><li><code>+</code>, <code>-</code></li><li>Comparisons, and <code>in</code></li><li><code>not</code></li><li><code>and</code></li><li><code>or</code></li></ol>
+<section class="try"><h2>Practice</h2><ol><li>What is <code>10 - 2 * 3 &gt; 3</code>?<details><summary>Show answer</summary><p><code>True</code>. First 2 × 3 is 6, then 10 − 6 is 4, then 4 is more than 3.</p></details></li><li>Print a line of 30 stars.<details><summary>Show answer</summary><p><code>print("*" * 30)</code></p></details></li></ol></section>
+</article>
+
+<article id="text-methods" data-c="2" data-g="Text and users" data-t="More with text">
+<p class="lead">Search, split, join and format strings.</p>
+<h2>Split and join</h2>
+<p><code>split()</code> cuts text into a list of pieces. <code>join()</code> does the opposite.</p>
+<pre class="py">line = "Mumbai,Delhi,Chennai"
+cities = line.split(",")
+print(cities)
+print(" - ".join(cities))</pre>
+<pre class="out">['Mumbai', 'Delhi', 'Chennai']
+Mumbai - Delhi - Chennai</pre>
+<h2>Search</h2>
+<pre class="py">email = "sara@example.com"
+print(email.startswith("sara"))
+print(email.endswith(".com"))
+print(email.find("@"))
+print(email.count("a"))</pre>
+<pre class="out">True
+True
+4
+3</pre>
+<p><code>find()</code> gives the position, counting from 0. If the text is not there, it gives <code>-1</code>.</p>
+<h2>Format numbers inside an f-string</h2>
+<p>After the value, add a colon and a format:</p>
+<pre class="py">price = 1234567.891
+share = 0.256
+print(f"{price:.2f}")
+print(f"{price:,.0f}")
+print(f"{share:.1%}")
+print(f"{7:03d}")</pre>
+<pre class="out">1234567.89
+1,234,568
+25.6%
+007</pre>
+<h2>Line things up</h2>
+<pre class="py">print(f"{'Tea':&lt;10}{20:&gt;5}")
+print(f"{'Sandwich':&lt;10}{120:&gt;5}")</pre>
+<pre class="out">Tea          20
+Sandwich    120</pre>
+<p><code>&lt;10</code> means "10 wide, on the left". <code>&gt;5</code> means "5 wide, on the right".</p>
+<h2>Text on several lines</h2>
+<pre class="py">message = """Dear parents,
+The school trip is on Friday."""
+print(message)</pre>
+<pre class="out">Dear parents,
+The school trip is on Friday.</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>Trying to change one letter</h3>
+<pre class="py">word = "cat"
+word[0] = "b"</pre><pre class="out err">TypeError: 'str' object does not support item assignment</pre><p>Strings cannot be changed. Make a new one: <code>word = "b" + word[1:]</code>.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Turn <code>"  RAVI kumar "</code> into <code>"Ravi Kumar"</code>.<details><summary>Show answer</summary>
+<pre class="py">print("  RAVI kumar ".strip().title())</pre><pre class="out">Ravi Kumar</pre></details></li>
+<li>Count the words in "the quick brown fox".<details><summary>Show answer</summary>
+<pre class="py">print(len("the quick brown fox".split()))</pre><pre class="out">4</pre></details></li></ol></section>
+</article>
+
+<article id="user-input" data-c="2" data-g="Text and users" data-t="Asking the user">
+<p class="lead">Let people type something in, and use what they typed.</p>
+<h2>Ask a question</h2>
+<p><code>input()</code> shows a message, waits for the person to type and press Enter, and gives you what they typed.</p>
+<pre class="py" data-in="Meera">name = input("What is your name? ")
+print(f"Nice to meet you, {name}!")</pre>
+<pre class="out">What is your name? Meera
+Nice to meet you, Meera!</pre>
+<h2>Input is always text</h2>
+<p>Even if someone types <code>16</code>, you get the string <code>"16"</code>. To do maths, turn it into a number: <code>int()</code> for whole numbers, <code>float()</code> for decimals.</p>
+<pre class="py" data-in="16">age = int(input("How old are you? "))
+print("Next year you will be", age + 1)</pre>
+<pre class="out">How old are you? 16
+Next year you will be 17</pre>
+<p>Read line 1 from the inside out. First <code>input()</code> gets the text, then <code>int()</code> turns it into a number, then the number is stored in <code>age</code>.</p>
+<h2>Changing between types</h2>
+<table><thead><tr><th>Write</th><th>To get</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>int()</code></td><td>Whole number</td><td><code>int("42")</code></td><td><code>42</code></td></tr>
+<tr><td><code>float()</code></td><td>Decimal</td><td><code>float("4.5")</code></td><td><code>4.5</code></td></tr>
+<tr><td><code>str()</code></td><td>Text</td><td><code>str(42)</code></td><td><code>"42"</code></td></tr></tbody></table>
+<section class="oops"><h2>Common mistakes</h2>
+<h3>Forgetting int()</h3>
+<pre class="py" data-in="16">age = input("Age: ")
+print(age + 1)</pre><pre class="out err">TypeError: can only concatenate str (not "int") to str</pre>
+<h3>Typing something that is not a number</h3>
+<pre class="py" data-in="ten">age = int(input("Age: "))</pre><pre class="out err">ValueError: invalid literal for int() with base 10: 'ten'</pre>
+<p>For now, just type a number. Later, <a href="#try-except">Handle errors with try</a> shows how to deal with this kindly.</p></section>
+<section class="try"><h2>Practice</h2><ol>
+<li>Ask for two numbers and print their sum.<details><summary>Show answer</summary>
+<pre class="py" data-in="8
+5">a = int(input("First number: "))
+b = int(input("Second number: "))
+print("Sum:", a + b)</pre><pre class="out">First number: 8
+Second number: 5
+Sum: 13</pre></details></li></ol></section>
+</article>
+
+<article id="practice-basics" data-c="2" data-g="Text and users" data-t="Practice: the basics">
+<p class="lead">Three small programs that use everything in this chapter.</p>
+<p>Try each one yourself before you open the answer. Your code can look different and still be right.</p>
+<section class="try"><h2>Split the bill</h2>
+<p>Ask for the total bill and the number of friends. Print how much each person pays, rounded to 2 decimal places.</p>
+<p>Hint: a bill can have decimals, so use <code>float()</code> for it.</p>
+<details><summary>Show answer</summary>
+<pre class="py" data-in="850.50
+4">bill = float(input("Total bill: "))
+friends = int(input("How many friends? "))
+share = round(bill / friends, 2)
+print(f"Each person pays {share}")</pre><pre class="out">Total bill: 850.50
+How many friends? 4
+Each person pays 212.62</pre></details></section>
+<section class="try"><h2>Temperature changer</h2>
+<p>Ask for a temperature in Celsius and print it in Fahrenheit. The rule is: multiply by 9, divide by 5, then add 32.</p>
+<details><summary>Show answer</summary>
+<pre class="py" data-in="37">celsius = float(input("Celsius: "))
+fahrenheit = celsius * 9 / 5 + 32
+print(f"{celsius} C is {fahrenheit} F")</pre><pre class="out">Celsius: 37
+37.0 C is 98.6 F</pre></details></section>
+<section class="try"><h2>Name badge</h2>
+<p>Ask for a first name and a last name. Print the full name in capitals, then the initials.</p>
+<p>Hint: the first letter of a string is at position 0.</p>
+<details><summary>Show answer</summary>
+<pre class="py" data-in="zoya
+khan">first = input("First name: ").strip()
+last = input("Last name: ").strip()
+print(f"{first} {last}".upper())
+print("Initials:", first[0].upper() + last[0].upper())</pre><pre class="out">First name: zoya
+Last name: khan
+ZOYA KHAN
+Initials: ZK</pre></details></section>
+</article>
+
+<article id="if-else" data-c="2" data-g="Control flow" data-t="if, elif and else">
+<p class="lead">Run different code depending on what is true.</p>
+<h2>Do something only if it is true</h2>
+<pre class="py">rain = True
+if rain:
+    print("Take an umbrella")
+print("Have a nice day")</pre>
+<pre class="out">Take an umbrella
+Have a nice day</pre>
+<p>Two things make this work. The <code>if</code> line ends with a colon <code>:</code>. The lines that belong to it start with <strong>four spaces</strong>. The last line has no spaces in front, so it always runs.</p>
+<h2>Otherwise, do this</h2>
+<pre class="py">marks = 29
+if marks &gt;= 33:
+    print("Pass")
+else:
+    print("Try again")</pre>
+<pre class="out">Try again</pre>
+<h2>More than two choices</h2>
+<p><code>elif</code> is short for "else if". Python checks from the top and stops at the <strong>first</strong> one that is true. Step through it and see which lines are skipped.</p>
+<div class="trace" data-t="grade"></div>
+<p>71 is also more than 50, but Python never gets to that check. That is why the order matters: put the highest number first.</p>
+<section class="oops"><h2>Common mistakes</h2>
+<h3>Forgetting the colon</h3>
+<pre class="py">age = 20
+if age &gt; 18
+    print("Adult")</pre><pre class="out err">SyntaxError: expected ':'</pre>
+<h3>Forgetting the spaces</h3>
+<pre class="py">age = 20
+if age &gt; 18:
+print("Adult")</pre><pre class="out err">IndentationError: expected an indented block after 'if' statement on line 2</pre></section>
+<section class="try"><h2>Practice</h2><ol>
+<li>Ask for a number and say if it is even or odd.<details><summary>Show answer</summary>
+<pre class="py" data-in="7">n = int(input("Number: "))
+if n % 2 == 0:
+    print("Even")
+else:
+    print("Odd")</pre><pre class="out">Number: 7
+Odd</pre></details></li>
+<li>What does this print, and is it what the writer wanted?<pre class="py" data-ask>marks = 95
+if marks &gt;= 50:
+    print("Pass")
+elif marks &gt;= 90:
+    print("Excellent")</pre><details><summary>Show answer</summary><p>It prints "Pass". The first check is already true, so "Excellent" can never appear. The check for 90 should come first.</p></details></li></ol></section>
+</article>
+
+<article id="and-or-not" data-c="2" data-g="Control flow" data-t="and, or, not">
+<p class="lead">Join several yes or no questions into one.</p>
+<h2>What each word does</h2>
+<ul><li><code>and</code>: true only when <strong>both</strong> sides are true.</li><li><code>or</code>: true when <strong>at least one</strong> side is true.</li><li><code>not</code>: turns true into false, and false into true.</li></ul>
+<pre class="py">age = 14
+has_ticket = True
+print(age &gt;= 12 and has_ticket)
+print(age &gt;= 18 or has_ticket)
+print(not has_ticket)</pre>
+<pre class="out">True
+True
+False</pre>
+<h2>Use them in an if</h2>
+<pre class="py">day = "Sunday"
+homework_done = True
+if (day == "Saturday" or day == "Sunday") and homework_done:
+    print("You can play")
+else:
+    print("Not yet")</pre>
+<pre class="out">You can play</pre>
+<p>The brackets show which part goes together. Without them, Python handles <code>and</code> before <code>or</code>, and the meaning changes.</p>
+<h2>Is it in a range?</h2>
+<p>Python lets you write a range just as you do in maths.</p>
+<pre class="py">age = 15
+print(13 &lt;= age &lt;= 19)</pre>
+<pre class="out">True</pre>
+<section class="oops"><h2>Common mistakes</h2>
+<h3>Not repeating the comparison</h3>
+<pre class="py">day = "Monday"
+if day == "Saturday" or "Sunday":
+    print("Weekend")</pre><pre class="out">Weekend</pre>
+<p>This prints "Weekend" on every day. Python treats the text <code>"Sunday"</code> on its own as true. Write the full question both times: <code>day == "Saturday" or day == "Sunday"</code>.</p></section>
+<section class="try"><h2>Practice</h2><ol>
+<li>With <code>a = 5</code> and <code>b = 10</code>, what is <code>a &gt; 3 and b &lt; 10</code>?<details><summary>Show answer</summary><p><code>False</code>. The first part is true, but 10 is not less than 10.</p></details></li>
+<li>A ride needs you to be at least 120 cm tall and not ill. Write the check.<details><summary>Show answer</summary>
+<pre class="py">height = 134
+ill = False
+if height &gt;= 120 and not ill:
+    print("Enjoy the ride")</pre><pre class="out">Enjoy the ride</pre></details></li></ol></section>
+</article>
+
+<article id="practice-decisions" data-c="2" data-g="Control flow" data-t="Practice: decisions">
+<p class="lead">Three programs that choose what to do.</p>
+<p>Plan the choices on paper first. Then write one <code>if</code> at a time and run it often.</p>
+<section class="try"><h2>Ticket price</h2>
+<p>Ask for an age. Children under 5 enter free. Ages 5 to 17 pay 50. Everyone else pays 100.</p>
+<details><summary>Show answer</summary>
+<pre class="py" data-in="12">age = int(input("Age: "))
+if age &lt; 5:
+    price = 0
+elif age &lt;= 17:
+    price = 50
+else:
+    price = 100
+print("Ticket price:", price)</pre><pre class="out">Age: 12
+Ticket price: 50</pre></details></section>
+<section class="try"><h2>Simple calculator</h2>
+<p>Ask for a number, a sign (<code>+</code>, <code>-</code>, <code>*</code> or <code>/</code>) and another number. Print the result. Do not divide by zero.</p>
+<details><summary>Show answer</summary>
+<pre class="py" data-in="9
+/
+0">a = float(input("First number: "))
+sign = input("Sign: ")
+b = float(input("Second number: "))
+if sign == "+":
+    print(a + b)
+elif sign == "-":
+    print(a - b)
+elif sign == "*":
+    print(a * b)
+elif sign == "/" and b != 0:
+    print(a / b)
+elif sign == "/":
+    print("You cannot divide by zero")
+else:
+    print("I do not know that sign")</pre><pre class="out">First number: 9
+Sign: /
+Second number: 0
+You cannot divide by zero</pre></details></section>
+<section class="try"><h2>Leap year</h2>
+<p>A year is a leap year if it divides by 4. But if it also divides by 100, it must divide by 400 too. Ask for a year and give the answer.</p>
+<p>Test it with 2024 (yes), 1900 (no) and 2000 (yes).</p>
+<details><summary>Show answer</summary>
+<pre class="py" data-in="1900">year = int(input("Year: "))
+if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:
+    print("Leap year")
+else:
+    print("Not a leap year")</pre><pre class="out">Year: 1900
+Not a leap year</pre></details></section>
+</article>
+
+<article id="for-loops" data-c="2" data-g="Control flow" data-t="for loops">
+<p class="lead">Do the same thing for every item, without writing it again.</p>
+<h2>Once for each item</h2>
+<p>A <code>for</code> loop takes the items one by one. Each time, the next item is stored under the name you choose. Step through it:</p>
+<div class="trace" data-t="loop"></div>
+<p>Read line 2 as "for each number <code>n</code> in this list". Lines with four spaces are repeated. The last line has none, so it runs once, at the end.</p>
+<h2>Count with range()</h2>
+<pre class="py">for i in range(3):
+    print("Round", i)
+
+for i in range(2, 11, 4):
+    print(i)</pre>
+<pre class="out">Round 0
+Round 1
+Round 2
+2
+6
+10</pre>
+<p><code>range(3)</code> gives 0, 1, 2. It starts at 0 and stops <em>before</em> 3. With three numbers you choose the start, the stop and the size of the step.</p>
+<h2>Go through text</h2>
+<pre class="py">vowels = 0
+for letter in "education":
+    if letter in "aeiou":
+        vowels += 1
+print(vowels)</pre>
+<pre class="out">5</pre>
+<h2>Number the items</h2>
+<pre class="py">for place, name in enumerate(["Mia", "Omar"], start=1):
+    print(place, name)</pre>
+<pre class="out">1 Mia
+2 Omar</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>Setting the total inside the loop</h3>
+<pre class="py">for n in [4, 7, 2]:
+    total = 0
+    total = total + n
+print(total)</pre><pre class="out">2</pre><p>The total goes back to 0 every time. Put <code>total = 0</code> above the loop.</p>
+<h3>Stopping one too early</h3><p><code>range(1, 10)</code> ends at 9. For 1 to 10, write <code>range(1, 11)</code>.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Print the 7 times table up to 7 × 5.<details><summary>Show answer</summary>
+<pre class="py">for i in range(1, 6):
+    print(f"7 x {i} = {7 * i}")</pre><pre class="out">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35</pre></details></li>
+<li>Add all the numbers from 1 to 100.<details><summary>Show answer</summary>
+<pre class="py">total = 0
+for n in range(1, 101):
+    total += n
+print(total)</pre><pre class="out">5050</pre></details></li></ol></section>
+</article>
+
+<article id="while-loops" data-c="2" data-g="Control flow" data-t="while loops">
+<p class="lead">Repeat for as long as something is true.</p>
+<h2>When you do not know how many times</h2>
+<p>Use <code>for</code> when you have a list or a count. Use <code>while</code> when you must keep going until something happens.</p>
+<pre class="py">money = 100
+years = 0
+while money &lt; 200:
+    money = money * 1.1
+    years += 1
+print("Your money doubles in", years, "years")</pre>
+<pre class="out">Your money doubles in 8 years</pre>
+<p>Python checks <code>money &lt; 200</code> before each round. As soon as it is false, the loop ends.</p>
+<h2>Keep asking until the answer is right</h2>
+<pre class="py" data-in="apple
+sesame">word = input("Password: ")
+while word != "sesame":
+    print("Wrong, try again")
+    word = input("Password: ")
+print("Welcome")</pre>
+<pre class="out">Password: apple
+Wrong, try again
+Password: sesame
+Welcome</pre>
+<h2>break and continue</h2>
+<p><code>break</code> leaves the loop at once. <code>continue</code> skips the rest of this round and goes to the next.</p>
+<pre class="py">for n in range(1, 10):
+    if n == 3:
+        continue
+    if n == 6:
+        break
+    print(n)</pre>
+<pre class="out">1
+2
+4
+5</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>A loop that never ends</h3><p>If nothing inside the loop changes the condition, it runs forever. Press <code>Ctrl+C</code> in the terminal to stop it, then add the missing change.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Count down from 3 to 1, then print "Go!".<details><summary>Show answer</summary>
+<pre class="py">n = 3
+while n &gt; 0:
+    print(n)
+    n -= 1
+print("Go!")</pre><pre class="out">3
+2
+1
+Go!</pre></details></li>
+<li>Make a guessing game. The secret number is 7. Say "Too low" or "Too high" until the player gets it.<details><summary>Show answer</summary>
+<pre class="py" data-in="4
+9
+7">secret = 7
+guess = int(input("Guess: "))
+while guess != secret:
+    if guess &lt; secret:
+        print("Too low")
+    else:
+        print("Too high")
+    guess = int(input("Guess: "))
+print("Correct!")</pre><pre class="out">Guess: 4
+Too low
+Guess: 9
+Too high
+Guess: 7
+Correct!</pre></details></li></ol></section>
+</article>
+
+<article id="lists" data-c="2" data-g="Data structures" data-t="Lists">
+<p class="lead">Keep many values, in order, under one name.</p>
+<h2>Make a list</h2>
+<pre class="py">fruits = ["apple", "mango", "grape"]
+print(fruits[0])
+print(fruits[-1])
+print(len(fruits))</pre>
+<pre class="out">apple
+grape
+3</pre>
+<p>Square brackets hold the items, with commas between them. Positions start at 0, just as with text.</p>
+<h2>Change it</h2>
+<pre class="py">fruits = ["apple", "mango", "grape"]
+fruits.append("kiwi")       # add at the end
+fruits.insert(0, "banana")  # add at position 0
+fruits.remove("mango")      # remove by value
+last = fruits.pop()         # take the last one out
+fruits[1] = "pear"          # replace
+print(fruits)
+print(last)</pre>
+<pre class="out">['banana', 'pear', 'grape']
+kiwi</pre>
+<h2>Sort and add up</h2>
+<pre class="py">marks = [72, 95, 60, 88]
+print(sorted(marks))
+print(sorted(marks, reverse=True))
+print(sum(marks) / len(marks))
+print(max(marks), min(marks))</pre>
+<pre class="out">[60, 72, 88, 95]
+[95, 88, 72, 60]
+78.75
+95 60</pre>
+<h2>Take a part</h2>
+<pre class="py">days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+print(days[1:3])
+print(days[:2])
+print(days[3:])</pre>
+<pre class="out">['Tue', 'Wed']
+['Mon', 'Tue']
+['Thu', 'Fri']</pre>
+<h2>Build a list in one line</h2>
+<p>This is called a <strong>list comprehension</strong>. Read it as "give me <code>n * n</code> for each <code>n</code>".</p>
+<pre class="py">squares = [n * n for n in range(1, 6)]
+print(squares)
+passed = [m for m in [72, 28, 60] if m &gt;= 33]
+print(passed)</pre>
+<pre class="out">[1, 4, 9, 16, 25]
+[72, 60]</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>Asking for a position that is not there</h3>
+<pre class="py">colours = ["red", "blue"]
+print(colours[2])</pre><pre class="out err">IndexError: list index out of range</pre>
+<h3>Two names, one list</h3>
+<pre class="py">a = [1, 2]
+b = a
+b.append(3)
+print(a)</pre><pre class="out">[1, 2, 3]</pre><p><code>b = a</code> does not make a copy. Both names point to the same list. Use <code>b = a.copy()</code>.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>From <code>[5, 12, 7, 20]</code>, make a list with only the numbers above 10.<details><summary>Show answer</summary>
+<pre class="py">numbers = [5, 12, 7, 20]
+print([n for n in numbers if n &gt; 10])</pre><pre class="out">[12, 20]</pre></details></li></ol></section>
+</article>
+
+<article id="dictionaries" data-c="2" data-g="Data structures" data-t="Dictionaries">
+<p class="lead">Look up a value by its name, not its position.</p>
+<h2>Pairs of key and value</h2>
+<p>A phone book links a name to a number. A <strong>dictionary</strong> does the same: each <strong>key</strong> has a <strong>value</strong>.</p>
+<pre class="py">student = {"name": "Leila", "age": 16, "city": "Hyderabad"}
+print(student["name"])
+student["age"] = 17
+student["grade"] = "11th"
+print(student)</pre>
+<pre class="out">Leila
+{'name': 'Leila', 'age': 17, 'city': 'Hyderabad', 'grade': '11th'}</pre>
+<h2>When the key may be missing</h2>
+<p><code>get()</code> gives you a value to fall back on.</p>
+<pre class="py">stock = {"pens": 12, "books": 4}
+print(stock.get("pens", 0))
+print(stock.get("rulers", 0))
+print("books" in stock)</pre>
+<pre class="out">12
+0
+True</pre>
+<h2>Go through all of it</h2>
+<pre class="py">prices = {"tea": 15, "coffee": 40}
+for drink, price in prices.items():
+    print(f"{drink}: {price}")</pre>
+<pre class="out">tea: 15
+coffee: 40</pre>
+<h2>Count things</h2>
+<p>This pattern is used everywhere:</p>
+<pre class="py">votes = ["red", "blue", "red", "red", "blue"]
+count = {}
+for v in votes:
+    count[v] = count.get(v, 0) + 1
+print(count)</pre>
+<pre class="out">{'red': 3, 'blue': 2}</pre>
+<h2>A list of dictionaries</h2>
+<p>Real information often looks like this. Think of each dictionary as one row in a table.</p>
+<pre class="py">team = [
+    {"name": "Ishaan", "goals": 4},
+    {"name": "Grace", "goals": 7},
+]
+for player in team:
+    print(player["name"], player["goals"])</pre>
+<pre class="out">Ishaan 4
+Grace 7</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>A key that is not there</h3>
+<pre class="py">stock = {"pens": 12}
+print(stock["pencils"])</pre><pre class="out err">KeyError: 'pencils'</pre><p>Check the spelling, or use <code>get()</code>.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Make a dictionary of three countries and their capitals. Ask for a country and print its capital, or "I do not know".<details><summary>Show answer</summary>
+<pre class="py" data-in="Japan">capitals = {"India": "New Delhi", "Japan": "Tokyo", "Kenya": "Nairobi"}
+country = input("Country: ")
+print(capitals.get(country, "I do not know"))</pre><pre class="out">Country: Japan
+Tokyo</pre></details></li></ol></section>
+</article>
+
+<article id="tuples" data-c="2" data-g="Data structures" data-t="Tuples">
+<p class="lead">Like a list, but it cannot be changed.</p>
+<h2>Make one</h2>
+<p>Use round brackets. Tuples suit values that belong together and stay fixed, such as a point on a map.</p>
+<pre class="py">location = (28.61, 77.21)
+print(location[0])
+print(len(location))</pre>
+<pre class="out">28.61
+2</pre>
+<h2>Unpack it</h2>
+<p>You can give every part a name in one line:</p>
+<pre class="py">location = (28.61, 77.21)
+latitude, longitude = location
+print(longitude)</pre>
+<pre class="out">77.21</pre>
+<p>The same trick swaps two values:</p>
+<pre class="py">a = 1
+b = 2
+a, b = b, a
+print(a, b)</pre>
+<pre class="out">2 1</pre>
+<h2>List or tuple?</h2>
+<ul><li><strong>List:</strong> the number of items can change. A shopping list.</li><li><strong>Tuple:</strong> a fixed group. A date with day, month and year.</li></ul>
+<section class="oops"><h2>Common mistakes</h2><h3>Trying to change it</h3>
+<pre class="py">date = (22, 12, 2026)
+date[0] = 23</pre><pre class="out err">TypeError: 'tuple' object does not support item assignment</pre>
+<h3>A tuple with one item</h3><p><code>(5)</code> is just the number 5. Add a comma: <code>(5,)</code>.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Unpack <code>("Neha", 15, "Pune")</code> into three names and print a sentence.<details><summary>Show answer</summary>
+<pre class="py">name, age, city = ("Neha", 15, "Pune")
+print(f"{name} is {age} and lives in {city}")</pre><pre class="out">Neha is 15 and lives in Pune</pre></details></li></ol></section>
+</article>
+
+<article id="sets" data-c="2" data-g="Data structures" data-t="Sets">
+<p class="lead">A group with no repeats and no order.</p>
+<h2>Remove repeats</h2>
+<pre class="py">visitors = ["Ali", "Zoe", "Ali", "Max", "Zoe"]
+unique = set(visitors)
+print(len(unique))
+print(sorted(unique))</pre>
+<pre class="out">3
+['Ali', 'Max', 'Zoe']</pre>
+<p>A set does not remember order, so use <code>sorted()</code> when you want to show it.</p>
+<h2>Compare two groups</h2>
+<pre class="py">chess = {"Ali", "Zoe", "Max"}
+music = {"Zoe", "Max", "Tara"}
+print(sorted(chess &amp; music))   # in both
+print(sorted(chess | music))   # in either
+print(sorted(chess - music))   # only in chess</pre>
+<pre class="out">['Max', 'Zoe']
+['Ali', 'Max', 'Tara', 'Zoe']
+['Ali']</pre>
+<h2>Add and remove</h2>
+<pre class="py">tags = {"python", "code"}
+tags.add("school")
+tags.add("python")
+tags.discard("code")
+print(sorted(tags))</pre>
+<pre class="out">['python', 'school']</pre>
+<p>Adding "python" again changes nothing, because it is already there.</p>
+<h2>Which collection should I use?</h2>
+<table><thead><tr><th>Use</th><th>When you want</th></tr></thead><tbody><tr><td>List <code>[ ]</code></td><td>Items in order</td></tr><tr><td>Dictionary <code>{key: value}</code></td><td>To look things up by name</td></tr><tr><td>Tuple <code>( )</code></td><td>A fixed group</td></tr><tr><td>Set <code>{ }</code></td><td>No repeats, or to compare groups</td></tr></tbody></table>
+<section class="oops"><h2>Common mistakes</h2><h3>Making an empty set</h3><p><code>{}</code> makes an empty dictionary. For an empty set write <code>set()</code>.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>How many different letters are in "mississippi"?<details><summary>Show answer</summary>
+<pre class="py">print(len(set("mississippi")))</pre><pre class="out">4</pre></details></li></ol></section>
+</article>
+
+<article id="practice-collections" data-c="2" data-g="Data structures" data-t="Practice: loops and collections">
+<p class="lead">Three programs that join loops with lists and dictionaries.</p>
+<section class="try"><h2>Shopping list</h2><p>Keep asking for items until the user types "done". Then print the list with numbers.</p>
+<details><summary>Show answer</summary>
+<pre class="py" data-in="milk
+rice
+done">items = []
+while True:
+    item = input("Item: ")
+    if item == "done":
+        break
+    items.append(item)
+for number, item in enumerate(items, start=1):
+    print(f"{number}. {item}")</pre><pre class="out">Item: milk
+Item: rice
+Item: done
+1. milk
+2. rice</pre><p><code>while True</code> repeats until a <code>break</code>.</p></details></section>
+<section class="try"><h2>Word counter</h2><p>Count how many times each word appears in "to be or not to be".</p>
+<details><summary>Show answer</summary>
+<pre class="py">count = {}
+for word in "to be or not to be".split():
+    count[word] = count.get(word, 0) + 1
+for word, times in count.items():
+    print(word, times)</pre><pre class="out">to 2
+be 2
+or 1
+not 1</pre></details></section>
+<section class="try"><h2>Class report</h2><p>Given a dictionary of names and marks, print the average and the name of the student with the best marks.</p>
+<details><summary>Show answer</summary>
+<pre class="py">marks = {"Aman": 64, "Fatima": 91, "John": 78}
+average = sum(marks.values()) / len(marks)
+print(f"Average: {average:.1f}")
+
+best = None
+for name in marks:
+    if best is None or marks[name] &gt; marks[best]:
+        best = name
+print("Best:", best)</pre><pre class="out">Average: 77.7
+Best: Fatima</pre><p><code>None</code> means "nothing yet". It is handy as a starting value.</p></details></section>
+</article>
+
+<article id="defining-functions" data-c="3" data-g="Functions" data-t="Make your own functions">
+<p class="lead">Give a block of code a name, then use it whenever you like.</p>
+<h2>Define, then call</h2>
+<p>You have used functions such as <code>print()</code>. Now make one. <code>def</code> means "define".</p>
+<pre class="py">def show_menu():
+    print("1. Play")
+    print("2. Quit")
+
+show_menu()
+print("---")
+show_menu()</pre>
+<pre class="out">1. Play
+2. Quit
+---
+1. Play
+2. Quit</pre>
+<p>The code inside does not run when Python reads the <code>def</code>. It runs only when you <strong>call</strong> the function, by writing its name with brackets.</p>
+<h2>Why bother?</h2>
+<ul><li>You write the steps once. To change them, you change one place.</li><li>A good name explains the code. <code>show_menu()</code> needs no comment.</li><li>You can test each small piece alone.</li></ul>
+<h2>Describe it</h2>
+<pre class="py">def greet():
+    """Say hello to the user."""
+    print("Hello!")
+
+greet()</pre>
+<pre class="out">Hello!</pre>
+<p>The text in three quotes is a docstring. VS Code shows it when you point at the function's name.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Forgetting the brackets</h3><p><code>greet</code> on its own does nothing. You must write <code>greet()</code>.</p>
+<h3>Calling it too early</h3><pre class="py">welcome()
+
+def welcome():
+    print("Hi")</pre><pre class="out err">NameError: name 'welcome' is not defined</pre></section>
+<section class="try"><h2>Practice</h2><ol><li>Write <code>line()</code>, which prints 10 dashes. Call it before and after your name.<details><summary>Show answer</summary>
+<pre class="py">def line():
+    print("-" * 10)
+
+line()
+print("Asha")
+line()</pre><pre class="out">----------
+Asha
+----------</pre></details></li></ol></section>
+</article>
+
+<article id="parameters" data-c="3" data-g="Functions" data-t="Giving values to functions">
+<p class="lead">Parameters let one function work with different values.</p>
+<h2>Put names in the brackets</h2>
+<pre class="py">def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Rohan")
+greet("Emma")</pre>
+<pre class="out">Hello, Rohan!
+Hello, Emma!</pre>
+<p><code>name</code> is a <strong>parameter</strong>: an empty box waiting for a value. <code>"Rohan"</code> is the <strong>argument</strong>: the value you put in.</p>
+<h2>More than one</h2>
+<pre class="py">def area(width, height):
+    print(width * height)
+
+area(5, 3)
+area(height=10, width=2)</pre>
+<pre class="out">15
+20</pre>
+<p>Without names, the order decides which is which. With names, you can use any order, and the call is easier to read.</p>
+<h2>Default values</h2>
+<pre class="py">def order(item, count=1):
+    print(f"{count} x {item}")
+
+order("Tea")
+order("Samosa", 3)</pre>
+<pre class="out">1 x Tea
+3 x Samosa</pre>
+<p>Parameters with a default must come after those without one.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Leaving one out</h3>
+<pre class="py">def add(a, b):
+    print(a + b)
+
+add(5)</pre><pre class="out err">TypeError: add() missing 1 required positional argument: 'b'</pre>
+<h3>Using a list as a default</h3><p><code>def f(items=[])</code> shares one list between all calls. Use <code>items=None</code> and make the list inside the function.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Write <code>countdown(start)</code>, which counts down to 1.<details><summary>Show answer</summary>
+<pre class="py">def countdown(start):
+    for n in range(start, 0, -1):
+        print(n)
+
+countdown(3)</pre><pre class="out">3
+2
+1</pre></details></li></ol></section>
+</article>
+
+<article id="return-values" data-c="3" data-g="Functions" data-t="Getting a result back">
+<p class="lead">return hands a value back to the line that called the function.</p>
+<h2>Watch the value travel</h2>
+<div class="trace" data-t="func"></div>
+<p>The box <code>n</code> exists only while the function runs. Names made inside a function disappear when it ends.</p>
+<h2>print or return?</h2>
+<p><code>print</code> shows a value to a person. <code>return</code> gives it to your program, so you can store it, add to it or test it.</p>
+<pre class="py">def with_tax(price):
+    return price * 1.05
+
+total = with_tax(200) + with_tax(100)
+print(total)</pre>
+<pre class="out">315.0</pre>
+<h2>return ends the function</h2>
+<pre class="py">def grade(marks):
+    if marks &gt;= 75:
+        return "Distinction"
+    if marks &gt;= 33:
+        return "Pass"
+    return "Fail"
+
+print(grade(80))
+print(grade(20))</pre>
+<pre class="out">Distinction
+Fail</pre>
+<h2>Give back two things</h2>
+<pre class="py">def low_and_high(numbers):
+    return min(numbers), max(numbers)
+
+low, high = low_and_high([8, 3, 15])
+print(low, high)</pre>
+<pre class="out">3 15</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>Forgetting return</h3>
+<pre class="py">def double(n):
+    n * 2
+
+print(double(4))</pre><pre class="out">None</pre><p>With no <code>return</code>, a function gives back <code>None</code>, which means "nothing".</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Write <code>is_even(n)</code>, which returns True or False.<details><summary>Show answer</summary>
+<pre class="py">def is_even(n):
+    return n % 2 == 0
+
+print(is_even(10))
+print(is_even(7))</pre><pre class="out">True
+False</pre></details></li>
+<li>Write <code>average(numbers)</code>. What should it return for an empty list?<details><summary>Show answer</summary>
+<pre class="py">def average(numbers):
+    if len(numbers) == 0:
+        return 0
+    return sum(numbers) / len(numbers)
+
+print(average([4, 8]))
+print(average([]))</pre><pre class="out">6.0
+0</pre><p>Without the check, Python would divide by zero and stop.</p></details></li></ol></section>
+</article>
+
+<article id="importing" data-c="3" data-g="Outside help" data-t="Import ready-made code">
+<p class="lead">Python comes with a large toolbox. import opens it.</p>
+<h2>Use the toolbox that comes with Python</h2>
+<pre class="py">import math
+
+print(math.sqrt(49))
+print(round(math.pi, 4))</pre>
+<pre class="out">7.0
+3.1416</pre>
+<p><code>math</code> is a <strong>module</strong>: a file full of useful code. The dot means "from inside".</p>
+<h2>Three ways to import</h2>
+<pre class="py">import statistics
+from datetime import date
+import random as rnd
+
+print(statistics.median([3, 9, 5]))
+print(date(2026, 1, 26).strftime("%d %B %Y"))
+rnd.seed(1)
+print(rnd.randint(1, 6) &lt;= 6)</pre>
+<pre class="out">5
+26 January 2026
+True</pre>
+<ul><li><code>import x</code> brings in the whole module.</li><li><code>from x import y</code> brings in one thing, used without the dot.</li><li><code>import x as z</code> gives it a shorter name.</li></ul>
+<h2>Useful modules you already have</h2>
+<table><thead><tr><th>Module</th><th>For</th></tr></thead><tbody><tr><td><code>random</code></td><td>Dice, shuffling, picking a winner</td></tr><tr><td><code>datetime</code></td><td>Dates and times</td></tr><tr><td><code>pathlib</code></td><td>Files and folders</td></tr><tr><td><code>json</code></td><td>Saving and loading data</td></tr><tr><td><code>csv</code></td><td>Simple spreadsheets</td></tr></tbody></table>
+<h2>Packages you install</h2>
+<p>Others must be downloaded first with <a href="#packages-and-pip">pip</a>. After that, you import them in the same way. Put all your imports at the top of the file.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>The package is not installed</h3><pre class="py">import a_package_i_forgot</pre><pre class="out err">ModuleNotFoundError: No module named 'a_package_i_forgot'</pre>
+<h3>Your file has the same name</h3><p>If your own file is called <code>random.py</code>, then <code>import random</code> loads yours. Rename it.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Pick a random winner from a list of three names.<details><summary>Show answer</summary>
+<pre class="py" data-live>import random
+
+names = ["Aisha", "Tom", "Vikram"]
+print("Winner:", random.choice(names))</pre><p>Run it a few times. The answer changes.</p></details></li></ol></section>
+</article>
+
+<article id="apis" data-c="3" data-g="Outside help" data-t="Get data from the internet">
+<p class="lead">An API lets your program ask another computer for information.</p>
+<h2>What an API is</h2>
+<p>Think of a waiter. You order from the menu, the waiter goes to the kitchen and comes back with your food. You never enter the kitchen. An <strong>API</strong> is that waiter: you send a request to a web address, and you get data back.</p>
+<h2>Your first request</h2>
+<p>Install the <code>requests</code> package:</p>
+<pre class="sh">python -m pip install requests</pre>
+<p>PyPI, the website that stores Python packages, has a free API that needs no account. Ask it about a package:</p>
+<pre class="py">import requests
+
+url = "https://pypi.org/pypi/requests/json"
+response = requests.get(url, timeout=10)
+print(response.status_code)
+
+data = response.json()
+print(data["info"]["name"])
+print(data["info"]["summary"])</pre>
+<pre class="out">200
+requests
+Python HTTP for Humans.</pre>
+<h2>What came back</h2>
+<ul><li><code>status_code</code> says how it went. <code>200</code> means fine, <code>404</code> means not found, <code>429</code> means you are asking too often.</li><li><code>json()</code> turns the answer into dictionaries and lists, which you already know.</li><li><code>timeout=10</code> gives up after 10 seconds without an answer.</li></ul>
+<h2>Be ready for "not found"</h2>
+<pre class="py">import requests
+
+def package_summary(name):
+    response = requests.get(f"https://pypi.org/pypi/{name}/json", timeout=10)
+    if response.status_code != 200:
+        return "No such package"
+    return response.json()["info"]["summary"]
+
+print(package_summary("no-such-package-xyz1"))</pre>
+<pre class="out">No such package</pre>
+<h2>APIs that need a key</h2>
+<p>Many APIs ask you to sign up and give you a secret key. Never write that key in your code. See <a href="#env-files">Keep secrets in a .env file</a>.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Guessing the shape of the data</h3><p>Print <code>data.keys()</code> first, then go one level deeper at a time.</p><h3>Asking in a fast loop</h3><p>Too many requests can get you blocked. Add <code>time.sleep(1)</code> between them.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Use <code>package_summary()</code> to describe three packages: pandas, flask and rich.<details><summary>Show answer</summary><p>Loop over the names:</p>
+<pre class="py" data-skip>for name in ["pandas", "flask", "rich"]:
+    print(name, "-", package_summary(name))</pre></details></li></ol></section>
+</article>
+
+<article id="data-tables" data-c="3" data-g="Outside help" data-t="Tables and charts">
+<p class="lead">Read a table, ask it questions and draw a picture.</p>
+<h2>Meet pandas</h2>
+<p><strong>pandas</strong> works with tables, and <strong>matplotlib</strong> draws charts. Install both:</p>
+<pre class="sh">python -m pip install pandas matplotlib</pre>
+<p>Save this small table as <code>rain.csv</code>. The numbers are made up. A CSV file is a table saved as text, with commas between the columns.</p>
+<pre class="file" data-name="rain.csv">month,city,rain
+Jun,Pune,130
+Jul,Pune,190
+Jun,Goa,870
+Jul,Goa,995</pre>
+<h2>Load and look</h2>
+<pre class="py">import pandas as pd
+
+table = pd.read_csv("rain.csv")
+print(table)
+print(table["rain"].mean())</pre>
+<pre class="out">  month  city  rain
+0   Jun  Pune   130
+1   Jul  Pune   190
+2   Jun   Goa   870
+3   Jul   Goa   995
+546.25</pre>
+<h2>Ask questions</h2>
+<pre class="py">import pandas as pd
+
+table = pd.read_csv("rain.csv")
+wet = table[table["rain"] &gt; 500]
+print(len(wet))
+
+totals = table.groupby("city")["rain"].sum()
+print(totals["Goa"])
+print(totals["Pune"])</pre>
+<pre class="out">2
+1865
+320</pre>
+<p><code>table[...]</code> keeps the rows where the test is true. <code>groupby</code> puts rows with the same city together, and <code>sum</code> adds up each group.</p>
+<h2>Draw it</h2>
+<pre class="py" data-live>import matplotlib.pyplot as plt
+import pandas as pd
+
+table = pd.read_csv("rain.csv")
+totals = table.groupby("city")["rain"].sum()
+plt.bar(totals.index, totals.values)
+plt.title("Rain in June and July")
+plt.ylabel("mm")
+plt.savefig("rain.png")</pre>
+<p>Open <code>rain.png</code> to see two bars, one for each city. To show the chart in a window, use <code>plt.show()</code> in place of the last line.</p>
+<h2>From an API to a table</h2>
+<p>If an API gives you a list of dictionaries, <code>pd.DataFrame(the_list)</code> turns it straight into a table.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>KeyError with a column name</h3><p>Print <code>table.columns</code>. The name may have a capital letter or an extra space.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Show only the rows for July.<details><summary>Show answer</summary>
+<pre class="py">import pandas as pd
+
+table = pd.read_csv("rain.csv")
+print(table[table["month"] == "Jul"])</pre><pre class="out">  month  city  rain
+1   Jul  Pune   190
+3   Jul   Goa   995</pre></details></li></ol></section>
+</article>
+
+<article id="project-structure" data-c="3" data-g="Real programs" data-t="Lay out a project">
+<p class="lead">A place for everything, so that you and others can find it.</p>
+<h2>A layout that works for most small projects</h2>
+<pre class="file" data-name="Folders" data-nofile>marks-report/
+    README.md          what it does and how to run it
+    requirements.txt   packages it needs
+    .gitignore         files Git should skip
+    main.py            the file you run
+    helpers.py         functions main.py uses
+    data/
+        marks.csv      information it reads
+    output/
+        report.txt     files it makes</pre>
+<h2>Why these parts?</h2>
+<ul><li><strong>One starting file.</strong> Anyone can guess that <code>main.py</code> is the one to run.</li><li><strong>Data away from code.</strong> You can swap the data without touching the program.</li><li><strong>Output in its own folder.</strong> You can delete it safely, because the program can make it again.</li></ul>
+<h2>A README that helps</h2>
+<pre class="file" data-name="README.md" data-nofile># Marks report
+Reads data/marks.csv and writes a short report.
+
+## Run it
+1. python -m pip install -r requirements.txt
+2. python main.py</pre>
+<h2>Start small</h2>
+<p>A ten-line script does not need seven files. Begin with <code>main.py</code>. Add a folder or a file when the one you have becomes hard to read.</p>
+<section class="try"><h2>Practice</h2><ol><li>Your program makes 40 image files next to <code>main.py</code>. What would you change?<details><summary>Show answer</summary><p>Save them in an <code>output</code> folder, so that your code is easy to see.</p></details></li></ol></section>
+</article>
+
+<article id="file-paths" data-c="3" data-g="Real programs" data-t="File paths">
+<p class="lead">How Python finds a file, and why it sometimes cannot.</p>
+<h2>Two kinds of path</h2>
+<ul><li>An <strong>absolute path</strong> starts from the top of the computer: <code>C:\Users\Dev\notes.txt</code> or <code>/home/dev/notes.txt</code>.</li><li>A <strong>relative path</strong> starts from where you are: <code>data/notes.txt</code>.</li></ul>
+<p>Use relative paths in your projects. An absolute path breaks on every other computer.</p>
+<h2>"Where you are" is the terminal's folder</h2>
+<p>A relative path starts from the folder the terminal is in, which may not be the folder your file is in. This is the most common reason for <code>FileNotFoundError</code>.</p>
+<pre class="py" data-live>from pathlib import Path
+
+print(Path.cwd())</pre>
+<p>This prints the folder Python is working in now. Run it whenever a file "is not there".</p>
+<h2>Build paths with pathlib</h2>
+<pre class="py">from pathlib import Path
+
+file = Path("data") / "marks.csv"
+print(file.name)
+print(file.stem)
+print(file.suffix)
+print(file.exists())</pre>
+<pre class="out">marks.csv
+marks
+.csv
+False</pre>
+<p>The <code>/</code> joins folder and file, and it works on Windows, macOS and Linux.</p>
+<h2>Start from your own file</h2>
+<p>To make a path that works from any folder, begin with the place where the code itself is saved:</p>
+<pre class="py" data-live data-skip>from pathlib import Path
+
+HERE = Path(__file__).parent
+file = HERE / "data" / "marks.csv"</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>Backslashes on Windows</h3><p>In <code>"C:\new"</code>, Python reads <code>\n</code> as a new line. Use forward slashes, or write <code>r"C:\new"</code> with an <code>r</code> in front.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>What is the <code>suffix</code> of <code>Path("photo.final.png")</code>?<details><summary>Show answer</summary><p><code>.png</code>. It is the part after the last dot.</p></details></li></ol></section>
+</article>
+
+<article id="files" data-c="3" data-g="Real programs" data-t="Read and write files">
+<p class="lead">Keep information after your program ends.</p>
+<h2>Write</h2>
+<pre class="py">with open("diary.txt", "w", encoding="utf-8") as f:
+    f.write("Monday: learned files\n")
+    f.write("Tuesday: practised\n")</pre>
+<p><code>"w"</code> means write. <code>with</code> closes the file for you, even if something goes wrong. <code>\n</code> starts a new line.</p>
+<h2>Read</h2>
+<pre class="py">with open("diary.txt", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())</pre>
+<pre class="out">Monday: learned files
+Tuesday: practised</pre>
+<h2>Add to the end</h2>
+<pre class="py">with open("diary.txt", "a", encoding="utf-8") as f:
+    f.write("Wednesday: rest\n")
+
+with open("diary.txt", encoding="utf-8") as f:
+    print(len(f.readlines()))</pre>
+<pre class="out">3</pre>
+<h2>Save lists and dictionaries as JSON</h2>
+<pre class="py">import json
+
+scores = {"Aman": 40, "Grace": 55}
+with open("scores.json", "w", encoding="utf-8") as f:
+    json.dump(scores, f)
+
+with open("scores.json", encoding="utf-8") as f:
+    loaded = json.load(f)
+print(loaded["Grace"])</pre>
+<pre class="out">55</pre>
+<h2>Read a CSV table</h2>
+<pre class="file" data-name="shop.csv">item,price
+pen,10
+bag,450</pre>
+<pre class="py">import csv
+
+total = 0
+with open("shop.csv", newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        total += int(row["price"])
+print(total)</pre>
+<pre class="out">460</pre>
+<p>Everything read from a file is text, so turn numbers into numbers with <code>int()</code>.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>"w" empties the file</h3><p>Opening with <code>"w"</code> deletes what was there. To keep it, use <code>"a"</code>.</p>
+<h3>The file is not found</h3><pre class="py">open("missing.txt")</pre><pre class="out err">FileNotFoundError: [Errno 2] No such file or directory: 'missing.txt'</pre><p>Check your <a href="#file-paths">path</a>.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Count the words in <code>diary.txt</code>.<details><summary>Show answer</summary>
+<pre class="py">with open("diary.txt", encoding="utf-8") as f:
+    print(len(f.read().split()))</pre><pre class="out">7</pre></details></li></ol></section>
+</article>
+
+<article id="organising-code" data-c="3" data-g="Real programs" data-t="Split code into files">
+<p class="lead">When a file gets long, move its functions into another one.</p>
+<h2>Your file is a module too</h2>
+<p>Put useful functions in <code>marks_tools.py</code>:</p>
+<pre class="py" data-name="marks_tools.py">def average(marks):
+    return sum(marks) / len(marks)
+
+def result(marks):
+    if average(marks) &gt;= 33:
+        return "Pass"
+    return "Fail"</pre>
+<p>Then use them from <code>main.py</code> in the same folder:</p>
+<pre class="py" data-name="main.py">from marks_tools import average, result
+
+marks = [45, 60, 51]
+print(average(marks))
+print(result(marks))</pre>
+<pre class="out">52.0
+Pass</pre>
+<h2>One job each</h2>
+<p>A good function does one thing. If its name needs the word "and", split it. A common shape is three small functions: one to load, one to work, one to show.</p>
+<pre class="py">def load():
+    return [12, 5, 9]
+
+def biggest(numbers):
+    return max(numbers)
+
+def show(value):
+    print("Biggest:", value)
+
+def main():
+    show(biggest(load()))
+
+if __name__ == "__main__":
+    main()</pre>
+<pre class="out">Biggest: 12</pre>
+<h2>What is that last part?</h2>
+<p><code>if __name__ == "__main__":</code> means "only when this file is the one being run". If another file imports it, <code>main()</code> does not start by itself.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Two files that import each other</h3><p>If A imports B and B imports A, Python gets stuck. Move the shared part to a third file.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>You add <code>print("test")</code> at the bottom of <code>marks_tools.py</code>. What happens when you run <code>main.py</code>?<details><summary>Show answer</summary><p>"test" is printed first, because importing a file runs it. Put test lines under <code>if __name__ == "__main__":</code>.</p></details></li></ol></section>
+</article>
+
+<article id="try-except" data-c="3" data-g="Handling errors" data-t="Handle errors with try">
+<p class="lead">Deal with a problem and carry on, without crashing.</p>
+<h2>Try this, and if it fails, do that</h2>
+<pre class="py" data-in="ten">try:
+    age = int(input("Age: "))
+    print("Next year:", age + 1)
+except ValueError:
+    print("Please type a number, such as 15")</pre>
+<pre class="out">Age: ten
+Please type a number, such as 15</pre>
+<p>Python runs the <code>try</code> part. If a <code>ValueError</code> happens, it jumps to <code>except</code>. If nothing goes wrong, <code>except</code> is skipped.</p>
+<h2>Ask again until it works</h2>
+<pre class="py" data-in="abc
+12">while True:
+    try:
+        number = int(input("Number: "))
+        break
+    except ValueError:
+        print("Not a number")
+print("Thank you:", number)</pre>
+<pre class="out">Number: abc
+Not a number
+Number: 12
+Thank you: 12</pre>
+<h2>Several problems, and tidying up</h2>
+<pre class="py">def divide(a, b):
+    try:
+        answer = a / b
+    except ZeroDivisionError:
+        return "Cannot divide by zero"
+    except TypeError as problem:
+        return f"Wrong type: {problem}"
+    else:
+        return answer
+    finally:
+        print("Checked", a, b)
+
+print(divide(8, 2))
+print(divide(8, 0))</pre>
+<pre class="out">Checked 8 2
+4.0
+Checked 8 0
+Cannot divide by zero</pre>
+<ul><li><code>else</code> runs when there was no error.</li><li><code>finally</code> always runs, whatever happens.</li></ul>
+<h2>Raise your own error</h2>
+<pre class="py">def set_age(age):
+    if age &lt; 0:
+        raise ValueError("Age cannot be below zero")
+    return age
+
+set_age(-5)</pre>
+<pre class="out err">ValueError: Age cannot be below zero</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>Catching everything</h3><p>A bare <code>except:</code> hides every mistake, even a misspelt name. Always say which error you expect.</p>
+<h3>Too much inside try</h3><p>Keep only the line that may fail. Then you know what went wrong.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Read <code>settings.txt</code>. If it does not exist, print "Using normal settings".<details><summary>Show answer</summary>
+<pre class="py">try:
+    with open("settings.txt", encoding="utf-8") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("Using normal settings")</pre><pre class="out">Using normal settings</pre></details></li></ol></section>
+</article>
+
+<article id="common-errors" data-c="3" data-g="Handling errors" data-t="Error finder">
+<p class="lead">Look up the error you see and what usually causes it.</p>
+<h2>Before the program starts</h2>
+<table><thead><tr><th>Error</th><th>Usual cause</th></tr></thead><tbody>
+<tr><td><code>SyntaxError</code></td><td>A missing colon, quote or bracket. Look at the line above too.</td></tr>
+<tr><td><code>IndentationError</code></td><td>Spaces missing, or too many.</td></tr></tbody></table>
+<h2>While it runs</h2>
+<table><thead><tr><th>Error</th><th>Usual cause</th></tr></thead><tbody>
+<tr><td><code>NameError</code></td><td>A misspelt name, or one used before it was made.</td></tr>
+<tr><td><code>TypeError</code></td><td>Text mixed with a number, or the wrong number of arguments.</td></tr>
+<tr><td><code>ValueError</code></td><td>Right type, bad value: <code>int("ten")</code>.</td></tr>
+<tr><td><code>IndexError</code></td><td>A position past the end of a list.</td></tr>
+<tr><td><code>KeyError</code></td><td>A key that is not in the dictionary.</td></tr>
+<tr><td><code>AttributeError</code></td><td>A method this kind of value does not have.</td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>Dividing by zero, often the length of an empty list.</td></tr>
+<tr><td><code>FileNotFoundError</code></td><td>A wrong path or folder.</td></tr>
+<tr><td><code>ModuleNotFoundError</code></td><td>Package not installed, or the wrong environment.</td></tr></tbody></table>
+<h2>No error, but the wrong answer</h2>
+<p>These are the hardest. Print the values halfway through and compare them with what you expected.</p>
+<pre class="py">marks = ["80", "90"]
+print(marks[0] + marks[1])
+print(type(marks[0]))</pre>
+<pre class="out">8090
+&lt;class 'str'&gt;</pre>
+<p>The type gives it away: these are strings, so <code>+</code> joined them.</p>
+<section class="try"><h2>Practice</h2><ol><li>Which error does <code>"hello".push("!")</code> give?<details><summary>Show answer</summary><p>An <code>AttributeError</code>. Strings have no method called <code>push</code>.</p></details></li><li>Which error does <code>[1, 2, 3][5]</code> give?<details><summary>Show answer</summary><p>An <code>IndexError</code>. The last position is 2.</p></details></li></ol></section>
+</article>
+
+<article id="first-class" data-c="3" data-g="Classes" data-t="Your first class">
+<p class="lead">Keep data, and the actions that use it, together in one thing.</p>
+<h2>A plan and the things made from it</h2>
+<p>A <strong>class</strong> is a plan, like the drawing of a house. An <strong>object</strong> is a real house built from it. From one plan you can build many.</p>
+<pre class="py">class Pet:
+    def __init__(self, name, kind):
+        self.name = name
+        self.kind = kind
+
+    def describe(self):
+        print(f"{self.name} is a {self.kind}")
+
+first = Pet("Bruno", "dog")
+second = Pet("Misty", "cat")
+first.describe()
+second.describe()</pre>
+<pre class="out">Bruno is a dog
+Misty is a cat</pre>
+<h2>What each part does</h2>
+<ul><li><code>class Pet:</code> starts the plan. Class names begin with a capital letter.</li><li><code>__init__</code> runs by itself each time you make a new object. It has two underscores on each side.</li><li><code>self</code> means "this one". <code>self.name</code> is the name of <em>this</em> pet.</li><li><code>describe</code> is a <strong>method</strong>: a function that belongs to the class.</li></ul>
+<p>You have used objects all along. <code>"hello".upper()</code> calls a method on a string object.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Forgetting self</h3>
+<pre class="py">class Dog:
+    def bark():
+        print("Woof")
+
+Dog().bark()</pre><pre class="out err">TypeError: Dog.bark() takes 0 positional arguments but 1 was given</pre><p>Write <code>def bark(self):</code>. Python hands the object over for you.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Make a class <code>Book</code> with a title and a number of pages. Create one and print its title.<details><summary>Show answer</summary>
+<pre class="py">class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+b = Book("Space Facts", 120)
+print(b.title)</pre><pre class="out">Space Facts</pre></details></li></ol></section>
+</article>
+
+<article id="methods-attributes" data-c="3" data-g="Classes" data-t="Methods and attributes">
+<p class="lead">What an object knows, and what it can do.</p>
+<h2>Objects that change</h2>
+<p><strong>Attributes</strong> are the values stored in an object. <strong>Methods</strong> can read and change them.</p>
+<pre class="py">class PiggyBank:
+    def __init__(self, owner):
+        self.owner = owner
+        self.balance = 0
+
+    def add(self, amount):
+        if amount &lt;= 0:
+            print("Add more than zero")
+            return
+        self.balance += amount
+
+    def spend(self, amount):
+        if amount &gt; self.balance:
+            return False
+        self.balance -= amount
+        return True
+
+bank = PiggyBank("Noor")
+bank.add(100)
+print(bank.spend(30))
+print(bank.spend(500))
+print(bank.balance)</pre>
+<pre class="out">True
+False
+70</pre>
+<p>Notice that <code>balance</code> is not a parameter. Every new bank starts at 0.</p>
+<h2>Shared by all objects</h2>
+<p>A value written directly under <code>class</code> belongs to the plan, so all objects share it.</p>
+<pre class="py">class Student:
+    school = "City High"
+
+    def __init__(self, name):
+        self.name = name
+
+print(Student("Ira").school)
+print(Student("Sam").school)</pre>
+<pre class="out">City High
+City High</pre>
+<h2>Make it print nicely</h2>
+<pre class="py">class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+print(Point(3, 4))</pre>
+<pre class="out">(3, 4)</pre>
+<p>Without <code>__str__</code>, Python prints something like <code>&lt;__main__.Point object at 0x7f...&gt;</code>.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Leaving out self. inside a method</h3><p><code>balance += amount</code> looks for an ordinary variable and fails. Write <code>self.balance += amount</code>.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Make a <code>Counter</code> class with a method <code>press()</code> that adds 1. Press it twice and print the count.<details><summary>Show answer</summary>
+<pre class="py">class Counter:
+    def __init__(self):
+        self.count = 0
+
+    def press(self):
+        self.count += 1
+
+c = Counter()
+c.press()
+c.press()
+print(c.count)</pre><pre class="out">2</pre></details></li></ol></section>
+</article>
+
+<article id="inheritance" data-c="3" data-g="Classes" data-t="Inheritance">
+<p class="lead">Build a new class from one you already have.</p>
+<h2>Start with the shared part</h2>
+<pre class="py">class Vehicle:
+    def __init__(self, name, speed):
+        self.name = name
+        self.speed = speed
+
+    def hours_for(self, km):
+        return km / self.speed
+
+class Bus(Vehicle):
+    def __init__(self, name, speed, seats):
+        super().__init__(name, speed)
+        self.seats = seats
+
+city_bus = Bus("Route 9", 40, 52)
+print(city_bus.hours_for(100))
+print(city_bus.seats)</pre>
+<pre class="out">2.5
+52</pre>
+<p><code>class Bus(Vehicle)</code> means "a Bus is a Vehicle with extras". It gets <code>hours_for</code> for free. <code>super().__init__</code> runs the parent's setup, so you do not write it again.</p>
+<h2>Do it differently</h2>
+<p>A child class can replace a method of its parent:</p>
+<pre class="py">class Animal:
+    def sound(self):
+        return "..."
+
+class Cow(Animal):
+    def sound(self):
+        return "Moo"
+
+class Fish(Animal):
+    pass
+
+for a in [Cow(), Fish()]:
+    print(a.sound())</pre>
+<pre class="out">Moo
+...</pre>
+<p><code>pass</code> means "nothing to add". The fish uses its parent's method.</p>
+<h2>Test it with "is a"</h2>
+<p>Say it out loud. "A bus <em>is a</em> vehicle" is true, so inheritance fits. "A bus <em>is an</em> engine" is not. A bus <em>has an</em> engine, so store the engine as an attribute.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Forgetting super().__init__()</h3><p>The parent's attributes are never made, and you get an <code>AttributeError</code> later.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Make <code>Square</code> from a <code>Rectangle</code> class that has <code>width</code>, <code>height</code> and <code>area()</code>.<details><summary>Show answer</summary>
+<pre class="py">class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+class Square(Rectangle):
+    def __init__(self, side):
+        super().__init__(side, side)
+
+print(Square(6).area())</pre><pre class="out">36</pre></details></li></ol></section>
+</article>
+
+<article id="when-to-use-classes" data-c="3" data-g="Classes" data-t="When to use a class">
+<p class="lead">Classes are useful, but most small programs do not need one.</p>
+<h2>Start with the simplest thing</h2>
+<table><thead><tr><th>You have</th><th>Use</th></tr></thead><tbody><tr><td>One action</td><td>A function</td></tr><tr><td>A few values that belong together</td><td>A dictionary, or a dataclass</td></tr><tr><td>Values that change, with rules about how</td><td>A class</td></tr><tr><td>Many similar things, each with its own values</td><td>A class</td></tr></tbody></table>
+<h2>A sign that you need one</h2>
+<p>You pass the same four values to every function: <code>name</code>, <code>balance</code>, <code>limit</code>, <code>history</code>. Put them in a class, and each method can reach them through <code>self</code>.</p>
+<h2>A sign that you do not</h2>
+<p>Your class has only <code>__init__</code> and one other method. That is a function wearing a costume.</p>
+<h2>The short form: dataclass</h2>
+<p>When you mostly want to store values, Python can write <code>__init__</code> for you:</p>
+<pre class="py">from dataclasses import dataclass
+
+@dataclass
+class Movie:
+    title: str
+    year: int
+    seen: bool = False
+
+m = Movie("The Long Road", 2019)
+print(m)
+print(m.year)</pre>
+<pre class="out">Movie(title='The Long Road', year=2019, seen=False)
+2019</pre>
+<p><code>title: str</code> is a <strong>type hint</strong>. It tells readers and VS Code what to expect.</p>
+<section class="try"><h2>Practice</h2><ol><li>Class or function? A tool that changes kilometres to miles.<details><summary>Show answer</summary><p>A function. One value goes in, one comes out, and nothing has to be remembered.</p></details></li><li>Class or function? A game with ten enemies, each with its own health and position.<details><summary>Show answer</summary><p>A class. There are many similar things, and each one changes.</p></details></li></ol></section>
+</article>
+
+<article id="practice-programs" data-c="3" data-g="Put it together" data-t="Practice: whole programs">
+<p class="lead">Three bigger programs that bring this chapter together.</p>
+<section class="try"><h2>To-do list that remembers</h2><p>Write <code>load()</code>, <code>save(tasks)</code> and <code>add(task)</code>. Keep the tasks in a JSON file so that they are still there tomorrow.</p>
+<details><summary>Show answer</summary>
+<pre class="py">import json
+from pathlib import Path
+
+FILE = Path("tasks.json")
+
+def load():
+    if not FILE.exists():
+        return []
+    return json.loads(FILE.read_text(encoding="utf-8"))
+
+def save(tasks):
+    FILE.write_text(json.dumps(tasks), encoding="utf-8")
+
+def add(task):
+    tasks = load()
+    tasks.append(task)
+    save(tasks)
+
+add("Read chapter 3")
+add("Water the plants")
+for task in load():
+    print("-", task)</pre><pre class="out">- Read chapter 3
+- Water the plants</pre><p>Run it again and the list grows, because the file is still there.</p></details></section>
+<section class="try"><h2>Quiz game</h2><p>Make a <code>Question</code> class with a prompt, an answer and a method <code>check()</code>. Capitals and extra spaces should not matter. Show the score at the end.</p>
+<details><summary>Show answer</summary>
+<pre class="py" data-in=" paris
+9">class Question:
+    def __init__(self, prompt, answer):
+        self.prompt = prompt
+        self.answer = answer
+
+    def check(self, reply):
+        return reply.strip().lower() == self.answer.lower()
+
+quiz = [
+    Question("Capital of France? ", "Paris"),
+    Question("3 x 4? ", "12"),
+]
+score = 0
+for q in quiz:
+    if q.check(input(q.prompt)):
+        score += 1
+print(f"Score: {score} of {len(quiz)}")</pre><pre class="out">Capital of France?  paris
+3 x 4? 9
+Score: 1 of 2</pre></details></section>
+<section class="try"><h2>Safe calculator</h2><p>Write <code>calculate(text)</code>, which takes something like <code>"8 / 2"</code>. It must not crash on bad input.</p>
+<details><summary>Show answer</summary>
+<pre class="py">def calculate(text):
+    try:
+        left, sign, right = text.split()
+        a, b = float(left), float(right)
+    except ValueError:
+        return "Write it like this: 8 / 2"
+    if sign == "+":
+        return a + b
+    if sign == "-":
+        return a - b
+    if sign == "*":
+        return a * b
+    if sign == "/":
+        return a / b if b != 0 else "Cannot divide by zero"
+    return "Unknown sign"
+
+print(calculate("8 / 2"))
+print(calculate("8 / 0"))
+print(calculate("hello"))</pre><pre class="out">4.0
+Cannot divide by zero
+Write it like this: 8 / 2</pre></details></section>
+</article>
+
+<article id="version-control" data-c="4" data-g="Git and GitHub" data-t="What Git does">
+<p class="lead">Save points for your project, so that you can always go back.</p>
+<h2>The problem it solves</h2>
+<p>You have seen folders like this: <code>project</code>, <code>project-final</code>, <code>project-final-2</code>, <code>project-really-final</code>. <strong>Git</strong> keeps one folder and remembers every version inside it.</p>
+<h2>Four words to know</h2>
+<ul><li><strong>Repository</strong> (repo): a project folder that Git is watching.</li><li><strong>Commit</strong>: one save point, with a short message.</li><li><strong>Branch</strong>: a separate line of work, for trying ideas safely.</li><li><strong>Remote</strong>: a copy on another computer, often on GitHub.</li></ul>
+<p>Git runs on your computer. GitHub is a website that stores a copy. You can use Git without GitHub.</p>
+<h2>Set it up once</h2>
+<p>Install Git from <a href="https://git-scm.com/">git-scm.com</a>. Then tell it who you are:</p>
+<pre class="sh">git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</pre>
+<h2>The daily routine</h2>
+<pre class="sh">git init                        # once, in your project folder
+git status                      # what has changed?
+git add main.py                 # choose what to save
+git commit -m "Add the menu"    # save it
+git log --oneline               # see your save points</pre>
+<h2>Tell Git what to skip</h2>
+<p>Make a file called <code>.gitignore</code> in your project:</p>
+<pre class="file" data-name=".gitignore" data-nofile>.venv/
+__pycache__/
+.env</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>One giant commit a week</h3><p>Save after each small thing that works. Then going back loses little.</p><h3>Messages like "stuff"</h3><p>Write what the change does: "Fix wrong total when the list is empty".</p></section>
+<section class="try"><h2>Practice</h2><ol><li>What is the difference between <code>git add</code> and <code>git commit</code>?<details><summary>Show answer</summary><p><code>add</code> chooses which changes go into the next save point. <code>commit</code> makes the save point.</p></details></li></ol></section>
+</article>
+
+<article id="github-account" data-c="4" data-g="Git and GitHub" data-t="Set up GitHub">
+<p class="lead">A free place to store your projects and show them to others.</p>
+<h2>Create your account</h2>
+<ol><li>Go to <a href="https://github.com/">github.com</a> and choose <strong>Sign up</strong>.</li><li>Pick a username you would be happy to show a teacher or an employer.</li><li>Confirm your email address.</li><li>Turn on two-factor authentication in Settings, under Password and authentication. It protects your account even if someone learns your password.</li></ol>
+<h2>Public or private?</h2>
+<ul><li><strong>Public:</strong> anyone can see it. Good for a portfolio.</li><li><strong>Private:</strong> only you, and people you invite. Good for homework and unfinished work.</li></ul>
+<h2>Signing in from your computer</h2>
+<p>The first time you send code to GitHub, VS Code or Git opens your browser and asks you to sign in. GitHub does not accept your account password in the terminal.</p>
+<h2>Students can get extras</h2>
+<p><a href="https://education.github.com/">GitHub Education</a> has free tools for students who can prove they are enrolled.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Showing your private email</h3><p>Your commits contain your email address. In Settings, under Emails, you can keep it private and use the special address that GitHub gives you.</p></section>
+</article>
+
+<article id="clone-and-create" data-c="4" data-g="Git and GitHub" data-t="Create and copy projects">
+<p class="lead">Start a repository on GitHub, or bring an existing one to your computer.</p>
+<h2>Start a new one</h2>
+<ol><li>On GitHub, press <strong>+</strong> at the top and choose <strong>New repository</strong>.</li><li>Give it a name, choose public or private, and tick the box to add a README.</li><li>If you can choose a .gitignore, pick <strong>Python</strong>.</li><li>Press <strong>Create repository</strong>.</li></ol>
+<h2>Bring it to your computer</h2>
+<p>Press the green <strong>Code</strong> button, copy the HTTPS address, and run:</p>
+<pre class="sh">git clone https://github.com/your-name/your-project.git
+cd your-project</pre>
+<h2>Send your changes back</h2>
+<pre class="sh">git add main.py
+git commit -m "Add first version"
+git push</pre>
+<h2>Get the newest version</h2>
+<p>If you work on two computers, or with a friend, run this before you start:</p>
+<pre class="sh">git pull</pre>
+<h2>You already have a folder?</h2>
+<p>Make an <em>empty</em> repository on GitHub, without a README. Then, in your folder:</p>
+<pre class="sh">git remote add origin https://github.com/your-name/your-project.git
+git branch -M main
+git push -u origin main</pre>
+<section class="oops"><h2>Common mistakes</h2><h3>Push is rejected</h3><p>GitHub has changes you do not have. Run <code>git pull</code>, then push again.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>You committed, but your friend cannot see it on GitHub. Why?<details><summary>Show answer</summary><p>A commit is saved on your computer only. You also need <code>git push</code>.</p></details></li></ol></section>
+</article>
+
+<article id="git-in-vscode" data-c="4" data-g="Git and GitHub" data-t="Git inside VS Code">
+<p class="lead">Everything from the last lessons, with buttons.</p>
+<h2>The Source Control panel</h2>
+<p>Press <code>Ctrl+Shift+G</code> to open it. It lists the files you have changed.</p>
+<ol><li>Click a file to see the old and new versions side by side.</li><li>Press <strong>+</strong> next to a file to choose it. This is <code>git add</code>.</li><li>Type a message at the top and press <strong>Commit</strong>.</li><li>Press <strong>Sync Changes</strong> to pull and push.</li></ol>
+<h2>Letters beside file names</h2>
+<table><thead><tr><th>Letter</th><th>Meaning</th></tr></thead><tbody><tr><td>U</td><td>Untracked: a new file Git does not know yet</td></tr><tr><td>A</td><td>Added: a new file you have chosen</td></tr><tr><td>M</td><td>Modified: changed since the last commit</td></tr><tr><td>D</td><td>Deleted</td></tr></tbody></table>
+<h2>Try an idea on a branch</h2>
+<p>Click the branch name at the bottom left and choose <strong>Create new branch</strong>. Work and commit as usual. If the idea fails, go back to <code>main</code> and nothing is broken.</p>
+<h2>Undo</h2>
+<p>The curved arrow next to a file throws away your changes since the last commit. You cannot get them back, so look at the file first.</p>
+<section class="try"><h2>Practice</h2><ol><li>You see <code>.env</code> in the list of changes. What should you do?<details><summary>Show answer</summary><p>Do not commit it. Add <code>.env</code> to <code>.gitignore</code>, and it disappears from the list.</p></details></li></ol></section>
+</article>
+
+<article id="environment-variables" data-c="4" data-g="Secrets" data-t="Environment variables">
+<p class="lead">Settings that live outside your code.</p>
+<h2>Why keep them outside?</h2>
+<p>A secret key in your code is seen by everyone who sees your code. On a public GitHub page, that means the whole world. Programs that search for such keys find them quickly.</p>
+<p>An <strong>environment variable</strong> is a named value that the computer hands to your program when it starts.</p>
+<h2>Read one</h2>
+<pre class="py">import os
+
+level = os.environ.get("GAME_LEVEL", "easy")
+print(level)</pre>
+<pre class="out">easy</pre>
+<p>If <code>GAME_LEVEL</code> is not set, you get the second value. For something your program cannot work without, stop with a clear message:</p>
+<pre class="py">import os
+
+key = os.environ.get("WEATHER_KEY")
+if key is None:
+    print("Please set WEATHER_KEY first")</pre>
+<pre class="out">Please set WEATHER_KEY first</pre>
+<h2>Set one for this terminal</h2>
+<table><thead><tr><th>You are using</th><th>Type</th></tr></thead><tbody><tr><td>macOS or Linux</td><td><code>export GAME_LEVEL=hard</code></td></tr><tr><td>Windows PowerShell</td><td><code>$env:GAME_LEVEL = "hard"</code></td></tr></tbody></table>
+<p>It is forgotten when you close the terminal. The next lesson shows an easier way.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>Expecting a number</h3><p>Environment variables are always text. Use <code>int()</code> if you need a number.</p></section>
+</article>
+
+<article id="env-files" data-c="4" data-g="Secrets" data-t="Keep secrets in a .env file">
+<p class="lead">One private file for your keys, loaded when the program starts.</p>
+<h2>Make the file</h2>
+<p>Create a file called <code>.env</code> in your project folder. Use one line for each value, with no spaces around <code>=</code>.</p>
+<pre class="file" data-name=".env">WEATHER_KEY=replace-with-your-own-key
+CITY=Pune</pre>
+<h2>Keep it out of Git first</h2>
+<p>Do this before anything else. Add this line to <code>.gitignore</code>:</p>
+<pre class="file" data-name=".gitignore">.env</pre>
+<h2>Load it</h2>
+<pre class="sh">python -m pip install python-dotenv</pre>
+<pre class="py" data-name="main.py">import os
+from dotenv import load_dotenv
+
+load_dotenv()
+print(os.environ["CITY"])
+print(len(os.environ["WEATHER_KEY"]) &gt; 0)</pre>
+<pre class="out">Pune
+True</pre>
+<p>To check that a key was loaded, print whether it exists. Do not print the key itself.</p>
+<h2>Help the next person</h2>
+<p>Share a file called <code>.env.example</code> with the names but not the values. Others copy it to <code>.env</code> and fill in their own.</p>
+<section class="oops"><h2>Common mistakes</h2><h3>You pushed a key by accident</h3><p>Deleting the file is not enough, because Git remembers old versions. Go to the service that gave you the key, cancel it and make a new one.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>Which of these should go on GitHub: <code>.env</code>, <code>.env.example</code>, <code>.gitignore</code>?<details><summary>Show answer</summary><p>The last two. Never <code>.env</code>.</p></details></li></ol></section>
+</article>
+
+<article id="ruff" data-c="4" data-g="Clean code" data-t="Tidy code with Ruff">
+<p class="lead">A fast tool that formats your code and points out mistakes.</p>
+<h2>Install and run</h2>
+<pre class="sh">python -m pip install ruff
+ruff format .    # tidy the spacing
+ruff check .     # look for problems</pre>
+<p>The dot means "this folder and everything in it".</p>
+<h2>Before and after</h2>
+<pre class="py">x=1
+if x==1 :
+    print( "hi" )</pre>
+<pre class="out">hi</pre>
+<p>After <code>ruff format</code>:</p>
+<pre class="py">x = 1
+if x == 1:
+    print("hi")</pre>
+<pre class="out">hi</pre>
+<p>The program does the same thing. Only the look has changed.</p>
+<h2>What check finds</h2>
+<ul><li>Things you import but never use.</li><li>Names that do not exist.</li><li>Code that is allowed but often wrong.</li></ul>
+<p>Many of these can be fixed for you with <code>ruff check --fix .</code></p>
+<h2>Do it every time you save</h2>
+<ol><li>In VS Code, install the extension called <strong>Ruff</strong>, by Astral.</li><li>Open Settings and turn on <strong>Format On Save</strong>.</li><li>Open the Command Palette, choose <code>Format Document With...</code>, then set Ruff as the default.</li></ol>
+<section class="try"><h2>Practice</h2><ol><li>Does <code>ruff format</code> fix a wrong calculation?<details><summary>Show answer</summary><p>No. It changes only how the code looks. You still have to test that the answer is right.</p></details></li></ol></section>
+</article>
+
+<article id="why-uv" data-c="4" data-g="Projects with uv" data-t="What is uv?">
+<p class="lead">One quick tool in place of several slow ones.</p>
+<h2>The old way has many steps</h2>
+<p>So far you have installed Python, made a virtual environment, switched it on, used pip and kept <code>requirements.txt</code> up to date by hand. <strong>uv</strong> does all of this, and it is much faster.</p>
+<table><thead><tr><th>Job</th><th>Without uv</th><th>With uv</th></tr></thead><tbody><tr><td>New project</td><td>Make folder and .venv</td><td><code>uv init</code></td></tr><tr><td>Add a package</td><td>Activate, pip install, edit the list</td><td><code>uv add</code></td></tr><tr><td>Run</td><td>Activate, then python</td><td><code>uv run</code></td></tr><tr><td>Set up on a new computer</td><td>All of the above</td><td><code>uv sync</code></td></tr></tbody></table>
+<h2>Install it</h2>
+<table><thead><tr><th>Computer</th><th>Command</th></tr></thead><tbody><tr><td>Windows</td><td><code>winget install --id=astral-sh.uv -e</code></td></tr><tr><td>macOS with Homebrew</td><td><code>brew install uv</code></td></tr><tr><td>macOS or Linux</td><td><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></td></tr></tbody></table>
+<p>Open a new terminal and check it with <code>uv --version</code>. The <a href="https://docs.astral.sh/uv/getting-started/installation/">official install page</a> lists other ways.</p>
+<h2>Do I have to use it?</h2>
+<p>No. <code>venv</code> and <code>pip</code> come with Python and will keep working. Learn them first, because uv makes more sense when you know what it is doing for you.</p>
+</article>
+
+<article id="using-uv" data-c="4" data-g="Projects with uv" data-t="Start a project with uv">
+<p class="lead">From an empty folder to a running program in three commands.</p>
+<h2>Make it, fill it, run it</h2>
+<pre class="sh">uv init --no-package weather-app
+cd weather-app
+uv add requests
+uv run main.py</pre>
+<p>You see <code>Hello from weather-app!</code>. You never had to switch on an environment. <code>--no-package</code> asks for the simple layout, with one <code>main.py</code> to run.</p>
+<h2>What it made</h2>
+<ul><li><code>main.py</code>: a small starting program.</li><li><code>pyproject.toml</code>: your project's name and the packages it needs. This replaces <code>requirements.txt</code>.</li><li><code>uv.lock</code>: the exact version of every package. Do not edit it, but do commit it.</li><li><code>.venv</code>: the environment. Do not commit it. uv has already added it to <code>.gitignore</code>.</li></ul>
+<h2>Commands you will use</h2>
+<table><thead><tr><th>Type</th><th>To</th></tr></thead><tbody><tr><td><code>uv add pandas</code></td><td>Add a package</td></tr><tr><td><code>uv remove pandas</code></td><td>Take it out</td></tr><tr><td><code>uv add --dev ruff</code></td><td>Add a tool only you need, not your users</td></tr><tr><td><code>uv run main.py</code></td><td>Run a file</td></tr><tr><td><code>uv sync</code></td><td>Install everything the project lists</td></tr></tbody></table>
+<section class="oops"><h2>Common mistakes</h2><h3>Mixing uv and pip</h3><p>If you use <code>pip install</code> in a uv project, the package is not written to <code>pyproject.toml</code>, and your friend's copy will not have it. Use <code>uv add</code>.</p></section>
+<section class="try"><h2>Practice</h2><ol><li>You copy a friend's uv project from GitHub. Which one command installs what it needs?<details><summary>Show answer</summary><p><code>uv sync</code>. In fact <code>uv run main.py</code> also does it for you the first time.</p></details></li></ol></section>
+</article>
+
+<article id="full-workflow" data-c="4" data-g="Projects with uv" data-t="The whole routine">
+<p class="lead">Every tool in this chapter, in the order you would really use them.</p>
+<h2>Day one: set up</h2>
+<pre class="sh">uv init --no-package marks-report
+cd marks-report
+uv add pandas
+uv add --dev ruff
+code .</pre>
+<p>If <code>code .</code> does not work, open the folder from VS Code's File menu.</p>
+<h2>Protect your secrets</h2>
+<p>If you need a key, put it in <code>.env</code> and add <code>.env</code> to <code>.gitignore</code> before your first commit.</p>
+<h2>Every day: small circles</h2>
+<ol><li>Write one small piece.</li><li>Run it: <code>uv run main.py</code></li><li>Tidy and check it: <code>uv run ruff format</code>, then <code>uv run ruff check</code></li><li>Save it: <code>git add .</code>, then <code>git commit -m "What changed"</code></li></ol>
+<h2>End of the day: back it up</h2>
+<pre class="sh">git push</pre>
+<h2>On another computer</h2>
+<pre class="sh">git clone https://github.com/your-name/marks-report.git
+cd marks-report
+uv sync
+uv run main.py</pre>
+<p>Remember to make a new <code>.env</code> there, because it was never uploaded.</p>
+<section class="try"><h2>Check yourself</h2><ol><li>Why check <code>git status</code> before <code>git add .</code>?<details><summary>Show answer</summary><p>Because <code>.</code> chooses everything. You want to be sure there is no secret or huge file in the list.</p></details></li></ol></section>
+</article>
+
+<article id="summary" data-c="5" data-g="Look back" data-t="What you have learned">
+<p class="lead">Look back at how far you have come.</p>
+<h2>You can now</h2>
+<ul><li>Set up Python and an editor, and run your own files.</li><li>Store values, make choices and repeat work.</li><li>Choose between a list, a dictionary, a tuple and a set.</li><li>Write functions and classes, and split code into files.</li><li>Read files, call an API and draw a chart.</li><li>Handle errors, protect secrets and save your work with Git.</li></ul>
+<h2>Test yourself</h2>
+<p>Try to answer these without looking. Each link takes you to the lesson.</p>
+<ul><li>What is the difference between <code>=</code> and <code>==</code>? <a href="#true-or-false">Check</a></li><li>When do you use <code>while</code> and not <code>for</code>? <a href="#while-loops">Check</a></li><li>What does a function give back with no <code>return</code>? <a href="#return-values">Check</a></li><li>Why should a key never be in your code? <a href="#environment-variables">Check</a></li></ul>
+<h2>What if I have forgotten half of it?</h2>
+<p>That is normal. Professionals look things up all day. What matters is that you know the idea exists and where to find it. Keep the <a href="#cheat-sheet">cheat sheet</a> open while you work.</p>
+</article>
+
+<article id="cheat-sheet" data-c="5" data-g="Look back" data-t="Cheat sheet">
+<p class="lead">The code you will need most often, on one page.</p>
+<h2>Values and text</h2>
+<pre class="py">name = "Dev"
+age = 15
+print(f"{name} is {age}")
+print(name.upper(), len(name), name[0])
+print(int("42") + 1, str(42) + "!")</pre>
+<pre class="out">Dev is 15
+DEV 3 D
+43 42!</pre>
+<h2>Choices</h2>
+<pre class="py">n = 7
+if n &gt; 10:
+    print("big")
+elif n &gt; 5:
+    print("medium")
+else:
+    print("small")</pre>
+<pre class="out">medium</pre>
+<h2>Loops</h2>
+<pre class="py">for i in range(3):
+    print(i, end=" ")
+for x in ["a", "b"]:
+    print(x, end=" ")
+k = 2
+while k &gt; 0:
+    k -= 1
+print(k)</pre>
+<pre class="out">0 1 2 a b 0</pre>
+<h2>Collections</h2>
+<pre class="py">items = [3, 1, 2]
+items.append(5)
+print(sorted(items), items[-1])
+
+ages = {"Ana": 14}
+ages["Raj"] = 16
+print(ages.get("Zed", 0))
+for who, a in ages.items():
+    print(who, a)</pre>
+<pre class="out">[1, 2, 3, 5] 5
+0
+Ana 14
+Raj 16</pre>
+<h2>Functions</h2>
+<pre class="py">def area(w, h=1):
+    return w * h
+
+print(area(4), area(4, 5))</pre>
+<pre class="out">4 20</pre>
+<h2>Files and errors</h2>
+<pre class="py">with open("note.txt", "w", encoding="utf-8") as f:
+    f.write("hi")
+
+try:
+    print(open("note.txt", encoding="utf-8").read())
+    int("x")
+except ValueError:
+    print("not a number")</pre>
+<pre class="out">hi
+not a number</pre>
+<h2>Classes</h2>
+<pre class="py">class Dog:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return f"{self.name} says woof"
+
+print(Dog("Rex").speak())</pre>
+<pre class="out">Rex says woof</pre>
+<h2>In the terminal</h2>
+<table><thead><tr><th>Type</th><th>To</th></tr></thead><tbody><tr><td><code>python main.py</code></td><td>Run a file</td></tr><tr><td><code>python -m venv .venv</code></td><td>Make an environment</td></tr><tr><td><code>python -m pip install x</code></td><td>Install a package</td></tr><tr><td><code>git add .</code></td><td>Choose all changes</td></tr><tr><td><code>git commit -m "note"</code></td><td>Save them</td></tr><tr><td><code>Ctrl+C</code></td><td>Stop a running program</td></tr></tbody></table>
+</article>
+
+<article id="project-ideas" data-c="5" data-g="Look ahead" data-t="Projects to build">
+<p class="lead">You learn the most when you build something you care about.</p>
+<h2>An evening each</h2>
+<ul><li><strong>Dice game:</strong> two players roll, and the first to reach 50 wins. Uses loops and <code>random</code>.</li><li><strong>Password maker:</strong> ask for a length and build a password. Use the <code>secrets</code> module, which is made for this.</li><li><strong>Hangman:</strong> guess a word letter by letter. Uses strings, sets and loops.</li></ul>
+<h2>A weekend each</h2>
+<ul><li><strong>Expense tracker:</strong> add what you spend, save it to a CSV file and show the total for each month.</li><li><strong>Flash cards:</strong> load questions from a JSON file and repeat the ones you got wrong.</li><li><strong>File sorter:</strong> move files in a folder into subfolders by type. Test it on a copy of the folder first.</li></ul>
+<h2>A few weeks</h2>
+<ul><li><strong>Weather notes:</strong> call a weather API each day, save the result and draw a chart after a month.</li><li><strong>School timetable site:</strong> learn Flask and show your timetable in a browser.</li></ul>
+<h2>How to begin</h2>
+<ol><li>Write what it does in one sentence.</li><li>Build the smallest version that works. For the expense tracker, that is adding one amount.</li><li>Commit it.</li><li>Add one feature at a time.</li></ol>
+<section class="oops"><h2>A common trap</h2><p>Watching one more course can feel like progress. If you have finished Python basics, start building. You will learn the rest when you need it.</p></section>
+</article>
+
+<article id="where-next" data-c="5" data-g="Look ahead" data-t="Where to go next">
+<p class="lead">Pick one direction and stay with it for a few months.</p>
+<h2>Artificial intelligence</h2>
+<p>You already know the main skill: call an API and use what comes back. A good order is:</p>
+<ol><li>Use an AI model through its API to summarise some text.</li><li>Give it your own notes to answer from.</li><li>Let it call functions you wrote, such as "look up the weather". A program that chooses which functions to call, and in what order, is called an <strong>AI agent</strong>.</li></ol>
+<p>Most of these APIs need a paid key, so set a spending limit first. If you want to know how models learn, study statistics and then <a href="https://scikit-learn.org/">scikit-learn</a>.</p>
+<h2>Data</h2>
+<p>Go deeper into pandas and charts, then learn SQL. <a href="https://www.kaggle.com/">Kaggle</a> has free datasets to practise on.</p>
+<h2>Websites</h2>
+<p>Learn a little HTML, then <a href="https://flask.palletsprojects.com/">Flask</a> for small sites or <a href="https://www.djangoproject.com/">Django</a> for larger ones.</p>
+<h2>Automation</h2>
+<p>Find something boring that you do every week, and write a script for it. This teaches you more than any exercise.</p>
+<h2>Keep a good reference close</h2>
+<p>The <a href="https://docs.python.org/3/tutorial/">official Python tutorial</a> is free and always up to date. You now know enough to read it.</p>
+</article>
+
+<div class="end" id="end"></div>
+</main><nav id="toc" aria-label="On this page"></nav></div>
+
+<footer><div class="wrap"><p>Python handbook by MD Shamsh Tabrez. Written for complete beginners.</p><p><a href="https://github.com/tabrezashrafi45-boop">Author on GitHub</a></p><p>Official reference: <a href="https://docs.python.org/3/">docs.python.org</a></p></div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chapters=[
+ {t:'Introduction',d:'Who this is for, and how to get the most from it.'},
+ {t:'Getting started',d:'Install Python and VS Code, and run your first program.'},
+ {t:'Python basics',d:'Values, text, choices, loops and collections.'},
+ {t:'Building programs',d:'Functions, files, data from the internet, errors and classes.'},
+ {t:'Tools',d:'Git, GitHub, secrets, tidy code and uv.'},
+ {t:'Next steps',d:'A cheat sheet, project ideas and where to go from here.'}];
+const arts=$$('article').map(e=>({e,id:e.id,c:+e.dataset.c,g:e.dataset.g,t:e.dataset.t}));
+arts.forEach(a=>{const x=a.e.cloneNode(true);x.querySelectorAll('p,li,td,th,h2,h3,pre,summary').forEach(n=>n.append(' '));a.text=x.textContent.replace(/\s+/g,' ').trim();
+ a.e.insertAdjacentHTML('afterbegin',`<div class="head"><p class="where">${esc(a.g)}</p><h1 tabindex="-1">${esc(a.t)}</h1></div>`);$('.head',a.e).append($('.lead',a.e))});
+
+/* finished lessons, kept in this browser only */
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('pyhb-done')||'[]'))}catch{}
+const save=()=>{try{localStorage.setItem('pyhb-done',JSON.stringify([...done]))}catch{}};
+
+/* code colours and copy buttons */
+const rx=/(#.*)|("""[\s\S]*?"""|[fr]?"[^"\n]*"?|[fr]?'[^'\n]*'?)|\b(if|elif|else|and|or|not|in|is|for|while|break|continue|pass|def|return|class|import|from|as|try|except|finally|raise|with|True|False|None)\b|\b(print|input|int|float|str|len|type|round|range|enumerate|sorted|sum|max|min|set|open|super)\b(?=\()|\b(\d[\d_.]*)/g;
+const paint=s=>{let o='',i=0;for(const m of s.matchAll(rx)){o+=esc(s.slice(i,m.index))+`<span class="${m[1]?'c':m[2]?'s':m[3]?'k':m[4]?'f':'n'}">${esc(m[0])}</span>`;i=m.index+m[0].length}return o+esc(s.slice(i))};
+$$('pre.py,pre.sh,pre.file').forEach(p=>{
+ const src=p.textContent,box=document.createElement('div'),out=p.nextElementSibling;
+ box.className='eg';p.before(box);
+ box.innerHTML='<div class="top"><span></span><button type="button">Copy</button></div>';
+ $('span',box).textContent=p.dataset.name||(p.matches('.sh')?'Terminal':'Python');
+ p.innerHTML=p.matches('.py')?paint(src):p.matches('.sh')?esc(src).replace(/ #.*/g,'<span class="c">$&</span>'):esc(src);p.tabIndex=0;box.append(p);
+ if(out?.matches('pre.out'))box.append(out);
+ const b=$('button',box);
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(src);b.textContent='Copied'}
+  catch{getSelection().selectAllChildren(p);b.textContent='Selected, now copy it'}
+  setTimeout(()=>b.textContent='Copy',1800)}});
+
+/* step-by-step programs: each step = [line, boxes, screen, explanation] */
+const traces={
+marks:{code:['name = "Riya"','marks = 72','marks = marks + 8','if marks >= 75:','    print(name, "did great")'],steps:[
+ [0,{name:'"Riya"'},'','Python makes a box called name and puts the text "Riya" in it.'],
+ [1,{name:'"Riya"',marks:72},'','A second box, marks, holds the number 72.'],
+ [2,{name:'"Riya"',marks:80},'','Python works out 72 + 8, then puts 80 in the box. The 72 is gone.'],
+ [3,{name:'"Riya"',marks:80},'','Is 80 at least 75? Yes, so Python goes on to the next line.'],
+ [4,{name:'"Riya"',marks:80},'Riya did great','Python looks inside name and shows the message.']],start:2},
+score:{code:['score = 10','bonus = 5','score = score + bonus','print(score)'],steps:[
+ [0,{score:10},'','score gets the value 10.'],
+ [1,{score:10,bonus:5},'','bonus gets the value 5.'],
+ [2,{score:15,bonus:5},'','The right side is worked out first: 10 + 5. The result, 15, replaces the old value.'],
+ [3,{score:15,bonus:5},'15','Python prints what is in the box now.']],start:0},
+loop:{code:['total = 0','for n in [4, 7, 2]:','    total = total + n','print("Total:", total)'],steps:[
+ [0,{total:0},'','Start with an empty total.'],
+ [1,{total:0,n:4},'','First round: n gets the first number, 4.'],
+ [2,{total:4,n:4},'','0 + 4 is 4.'],
+ [1,{total:4,n:7},'','Back to the top. Now n is 7.'],
+ [2,{total:11,n:7},'','4 + 7 is 11.'],
+ [1,{total:11,n:2},'','Last round: n is 2.'],
+ [2,{total:13,n:2},'','11 + 2 is 13.'],
+ [3,{total:13,n:2},'Total: 13','The list is finished, so Python moves on and prints.']],start:0},
+func:{code:['def double(n):','    return n * 2','','answer = double(6)','print(answer)'],steps:[
+ [0,{},'','Python remembers how to double. Nothing runs yet.'],
+ [3,{},'','The function is called. Python takes 6 and goes up to line 1.'],
+ [0,{n:6},'','The value 6 goes into the box n.'],
+ [1,{n:6},'','6 * 2 is 12. return sends 12 back.'],
+ [3,{answer:12},'','The call is replaced by 12, which is stored in answer. The box n is gone.'],
+ [4,{answer:12},'12','Python prints the answer.']],start:0},
+grade:{code:['marks = 71','if marks >= 90:','    print("Excellent")','elif marks >= 70:','    print("Very good")','elif marks >= 50:','    print("Good")','else:','    print("Keep trying")'],steps:[
+ [0,{marks:71},'','marks gets the value 71.'],
+ [1,{marks:71},'','Is 71 at least 90? No. Python skips line 3.'],
+ [3,{marks:71},'','Is 71 at least 70? Yes. Python goes inside.'],
+ [4,{marks:71},'Very good','It prints the message. Every line after this is skipped, because a match was found.']],start:0}};
+$$('.trace').forEach(el=>{
+ const T=traces[el.dataset.t];let i=T.start,prev={};
+ el.innerHTML=`<div class="two"><ol tabindex="0" aria-label="Program">${T.code.map(l=>`<li>${esc(l)||' '}</li>`).join('')}</ol><div class="shelf"></div></div><div class="screen"><span>Screen</span><b></b></div><p class="say" aria-live="polite"></p><div class="ctl"><button type="button" class="next">Next line</button><button type="button" class="back">Back</button><span></span></div>`;
+ const next=$('.next',el),back=$('.back',el);
+ const draw=()=>{const[l,v,o,s]=T.steps[i];
+  $$('li',el).forEach((x,n)=>{x.classList.toggle('on',n===l);n===l?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current')});
+  $('.shelf',el).innerHTML=Object.entries(v).map(([k,x])=>`<div class="box${prev[k]!==x?' new':''}"><i>${esc(x)}</i><b><span>${esc(k)}</span></b></div>`).join('');
+  $('.screen b',el).textContent=o;$('.say',el).textContent=s;prev=v;
+  back.disabled=i===0;next.textContent=i===T.steps.length-1?'Start again':'Next line';
+  $('.ctl span',el).textContent=`Step ${i+1} of ${T.steps.length}`};
+ next.onclick=()=>{i=(i+1)%T.steps.length;draw()};back.onclick=()=>{if(i)i--;draw()};draw()});
+
+/* pages */
+const tick=id=>done.has(id)?'<span class="ok">Done</span>':'';
+let first=true;
+const show=()=>{
+ const id=location.hash.slice(1),n=arts.findIndex(a=>a.id===id),a=arts[n];
+ $('#home').hidden=!!a;$('#book').hidden=!a;document.title=a?a.t+' - Python handbook':'Python handbook';
+ $('#tabs').innerHTML=`<a href="#home"${a?'':' aria-current="page"'}>Home</a>`+chapters.map((c,k)=>`<a href="#${arts.find(x=>x.c===k).id}"${a?.c===k?' aria-current="true"':''}>${c.t}</a>`).join('');
+ const t=$('#tabs'),cur=$('[aria-current]',t);t.scrollLeft=cur.offsetLeft-t.offsetLeft-16;
+ if(a){
+  arts.forEach(x=>x.e.hidden=x!==a);
+  $('#sidet').textContent=chapters[a.c].t;
+  $('#side').open=innerWidth>900;
+  $('#menu').innerHTML=arts.filter(x=>x.c===a.c).map((x,k,l)=>(x.g!==l[k-1]?.g?`<h2>${esc(x.g)}</h2>`:'')+`<a href="#${x.id}"${x===a?' aria-current="page"':''}>${esc(x.t)}${tick(x.id)}</a>`).join('');
+  const hs=$$('h2',a.e).filter(h=>!h.closest('details'));
+  $('#toc').innerHTML='<p>On this page</p>'+hs.map(h=>`<button type="button">${esc(h.textContent)}</button>`).join('');
+  $$('#toc button').forEach((b,k)=>b.onclick=()=>hs[k].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+  $('#book').classList.add('toc');
+  const cur=$('#menu [aria-current]'),sd=$('aside');if(innerWidth>900)sd.scrollTop=Math.max(0,cur.offsetTop-sd.clientHeight/2);
+  const p=arts[n-1],q=arts[n+1],d=done.has(a.id);
+  $('#end').innerHTML=`<a href="#${p?p.id:'home'}">Back: ${p?esc(p.t):'Home'}</a><button type="button" class="done" id="mark" aria-pressed="${d}">${d?'Lesson done':'Mark as done'}</button><a href="#${q?q.id:'home'}">Next: ${q?esc(q.t):'Home'}</a>`;
+  $('#mark').onclick=()=>{done.has(a.id)?done.delete(a.id):done.add(a.id);save();const y=scrollY;show.keep=true;show();scrollTo(0,y);$('#mark').focus({preventScroll:true})};
+ }else{
+  $('#chs').innerHTML=chapters.map((c,k)=>{const l=arts.filter(x=>x.c===k),gs=[...new Set(l.map(x=>x.g))];
+   return`<div><h3>${c.t}</h3><p>${c.d}</p><ul>${gs.map(g=>{const m=l.filter(x=>x.g===g),d=m.filter(x=>done.has(x.id)).length;
+    return`<li><a href="#${m[0].id}">${esc(g)}<span class="ok">${d?d+' of '+m.length+' done':m.length+(m.length>1?' lessons':' lesson')}</span></a></li>`}).join('')}</ul></div>`}).join('');
+  const nx=arts.find(x=>!done.has(x.id));
+  $('#go').href='#'+(nx||arts[0]).id;
+  $('#go').textContent=!done.size?'Start the first lesson':nx?'Continue: '+nx.t:'Read it again';
+ }
+ if(!show.keep&&!first){scrollTo(0,0);if(a)$('h1',a.e).focus({preventScroll:true})}
+ show.keep=first=false};
+$('#byl').onclick=e=>{e.preventDefault();$('#author').scrollIntoView()};
+addEventListener('hashchange',show);show();
+
+/* search */
+const q=$('#q'),hits=$('#hits');
+const look=()=>{
+ const s=q.value.trim().toLowerCase();hits.hidden=!s;if(!s)return;
+ const r=arts.map(a=>{const i=a.text.toLowerCase().indexOf(s),h=a.t.toLowerCase().includes(s);
+  return{a,i,p:h?2:i>=0?1:0}}).filter(x=>x.p).sort((x,y)=>y.p-x.p).slice(0,12);
+ hits.innerHTML=r.length?r.map(({a,i})=>{const k=Math.max(0,i-40);
+  return`<a href="#${a.id}">${esc(a.t)}<small>${chapters[a.c].t}. ${i<0?'':(k?'…':'')+esc(a.text.slice(k,i+70))+'…'}</small></a>`}).join('')
+  :'<p>No lesson matches that. Try a shorter word, such as "print" or "error".</p>'};
+q.oninput=look;q.onfocus=look;
+q.onkeydown=e=>{if(e.key==='Enter')$('a',hits)?.click()};
+hits.onclick=e=>{if(e.target.closest('a')){hits.hidden=true;q.value='';q.blur()}};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();q.focus()}if(e.key==='Escape')hits.hidden=true});
+addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))hits.hidden=true});
+}
+</script></body></html>
